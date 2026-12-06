@@ -1,6 +1,7 @@
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useState, useEffect, useRef } from 'react'
 import Logo from './Logo.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 
 // Top-level nav links. Products is rendered specially with a dropdown.
 const SIMPLE_LINKS = [
@@ -84,11 +85,15 @@ export default function Nav() {
           {SIMPLE_LINKS.filter((l) => l.to !== '/').map((l) => (
             <DesktopLink key={l.to} to={l.to} label={l.label} />
           ))}
+
+          <ThemeToggle />
         </nav>
 
-        {/* Mobile hamburger */}
+        {/* Mobile: theme toggle + hamburger */}
+        <div className="md:hidden flex items-center gap-2">
+        <ThemeToggle />
         <button
-          className="md:hidden text-ink-primary p-2"
+          className="text-ink-primary p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -103,6 +108,7 @@ export default function Nav() {
             )}
           </svg>
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}

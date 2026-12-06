@@ -218,7 +218,7 @@ export default function ArcaERP() {
               How we <span className="italic">stack up.</span>
             </h2>
             <p className="body-lg mt-8">
-              We've implemented these systems for real customers over 25 years. Here's the
+              We've implemented these systems for real customers. Here's the
               honest read on where each lands.
             </p>
           </div>
@@ -368,7 +368,7 @@ function AnnotatedMockup({ caption, hint, annotation, fig, body, children }) {
     <div className="grid grid-cols-12 gap-4">
       {/* Mockup frame */}
       <div className="col-span-12 md:col-span-8">
-        <div className="card-gradient-border p-1 aspect-[4/3] overflow-hidden">
+        <div className="card-gradient-border force-dark p-1 aspect-[4/3] overflow-hidden">
           <div className="w-full h-full rounded-[0.9rem] overflow-hidden bg-obsidian-900">
             {children}
           </div>
@@ -526,20 +526,20 @@ function RowGroup({ row, index }) {
 function HeatCell({ score, value, hero }) {
   // Hero column uses the gradient family; competitors use neutral white-alpha.
   const heroBg = [
-    'rgba(255,255,255,.02)',
+    'rgb(var(--c-contrast) / .02)',
     'linear-gradient(135deg, rgba(79,125,255,.18), rgba(232,176,76,.10))',
     'linear-gradient(135deg, rgba(79,125,255,.32), rgba(232,176,76,.18))',
     'linear-gradient(135deg, rgba(79,125,255,.55), rgba(232,176,76,.42))',
   ][score]
   const neutralBg = [
-    'rgba(255,255,255,.02)',
-    'rgba(255,255,255,.07)',
-    'rgba(255,255,255,.14)',
-    'rgba(255,255,255,.24)',
+    'rgb(var(--c-contrast) / .02)',
+    'rgb(var(--c-contrast) / .07)',
+    'rgb(var(--c-contrast) / .14)',
+    'rgb(var(--c-contrast) / .24)',
   ][score]
   const bg = hero ? heroBg : neutralBg
   const text = hero ? 'text-ink-primary' : score >= 2 ? 'text-ink-primary' : 'text-ink-tertiary'
-  const border = hero ? '1px solid rgba(232,176,76,.25)' : '1px solid rgba(255,255,255,.05)'
+  const border = hero ? '1px solid rgba(232,176,76,.25)' : '1px solid rgb(var(--c-contrast) / .05)'
 
   return (
     <div
@@ -561,10 +561,10 @@ function HeatCell({ score, value, hero }) {
 
 function HeatSwatch({ v }) {
   const bg = [
-    'rgba(255,255,255,.04)',
-    'rgba(255,255,255,.10)',
-    'rgba(255,255,255,.20)',
-    'rgba(255,255,255,.36)',
+    'rgb(var(--c-contrast) / .04)',
+    'rgb(var(--c-contrast) / .10)',
+    'rgb(var(--c-contrast) / .20)',
+    'rgb(var(--c-contrast) / .36)',
   ][v]
   return (
     <span
@@ -574,7 +574,7 @@ function HeatSwatch({ v }) {
         height: 14,
         borderRadius: 3,
         background: bg,
-        border: '1px solid rgba(255,255,255,.08)',
+        border: '1px solid rgb(var(--c-contrast) / .08)',
       }}
     />
   )

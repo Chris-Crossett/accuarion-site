@@ -27,7 +27,7 @@ export default function Home() {
 
               {/* Subhead */}
               <p className="body-lg mt-8 max-w-xl reveal" style={{ animationDelay: '280ms' }}>
-                Twenty-five years of accounting, FP&amp;A, and ERP implementation. Compounded with AI that earns its keep —
+                Deep accounting, FP&amp;A, and ERP implementation expertise. Compounded with AI that earns its keep —
                 embedded in the workflows where humans need it, audit-traceable everywhere else.
               </p>
 
@@ -48,12 +48,10 @@ export default function Home() {
               <div className="mt-16 reveal" style={{ animationDelay: '560ms' }}>
                 <div className="h-px bg-gradient-to-r from-white/10 to-white/[0.02] mb-5" />
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-tertiary">
-                  <span><span className="text-ink-primary">25 yrs</span> · operator experience</span>
                   <span><span className="text-emerald-300">●</span> ArcaERP live</span>
                   <span><span className="text-amber-accent">◐</span> ArcaTrust pre-launch</span>
                   <span><span className="text-sky-300">◐</span> ArcaTax in development</span>
                   <span><span className="text-sky-300">◐</span> ArcaCore early development</span>
-                  <span>Solo-founded · customer-funded</span>
                 </div>
               </div>
             </div>

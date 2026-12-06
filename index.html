@@ -4,9 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0A0A0F" />
-    <meta name="description" content="Accuarion builds AI-native financial software. The parent company of ArcaERP and ArcaTrust, led by a 25-year finance and technology professional." />
-    <meta property="og:title" content="Accuarion — AI-native financial software built by finance pros" />
-    <meta property="og:description" content="The parent company of ArcaERP and ArcaTrust. AI-native financial software, built by practitioners with 25+ years of operating experience." />
+    <script>
+      // Apply the theme before first paint: saved choice, else the device setting.
+      (function () {
+        try {
+          var s = localStorage.getItem('accuarion-theme');
+          var light = s ? s === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (light) {
+            document.documentElement.classList.add('light');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F7F6F2');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content="Accuarion, Inc. builds AI-native financial software and the infrastructure AI runs on. The parent company of ArcaERP, ArcaTrust, ArcaTax and ArcaCore." />
+    <meta property="og:title" content="Accuarion — Advancing the world, built right" />
+    <meta property="og:description" content="The parent company of ArcaERP, ArcaTrust, ArcaTax and ArcaCore. AI-native financial software and AI infrastructure, built by finance practitioners." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://accuarion.com" />
 

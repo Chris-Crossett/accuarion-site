@@ -6,7 +6,7 @@ export default function About() {
         <div className="mb-20 max-w-3xl">
           <div className="eyebrow mb-6 reveal">About · 02</div>
           <h1 className="hl-xl reveal" style={{ animationDelay: '100ms' }}>
-            Twenty-five years in finance, now <span className="grad-text italic">compounding</span> with AI.
+            Finance expertise, now <span className="grad-text italic">compounding</span> with AI.
           </h1>
         </div>
 
@@ -14,20 +14,10 @@ export default function About() {
         <div className="grid md:grid-cols-3 gap-10 md:gap-16">
           <div className="md:col-span-1">
             <div className="sticky top-32">
-              <div className="eyebrow mb-3">The Founder</div>
-              <p className="text-ink-primary font-medium mb-2">Chris Crossett</p>
-              <p className="text-sm text-ink-tertiary mb-6">25-yr Finance Operator · MBA · Founder</p>
-              <a
-                href="https://www.linkedin.com/in/accuarion/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-ink-primary border-b border-white/20 pb-0.5 hover:border-white/60 transition"
-              >
-                View LinkedIn
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M7 17 17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
+              <div className="eyebrow mb-3">The company</div>
+              <p className="text-ink-primary font-medium mb-2">Accuarion, Inc.</p>
+              <p className="text-sm text-ink-tertiary mb-1">Est. 2018 · Utah, United States</p>
+              <p className="text-sm text-ink-tertiary">ArcaERP · ArcaTrust · ArcaTax · ArcaCore</p>
             </div>
           </div>
 
@@ -36,7 +26,7 @@ export default function About() {
               Accuarion was founded on a simple observation: the software running American finance teams is mostly built by people who've never sat through a month-end close. It shows.
             </p>
             <p className="body-lg mb-8">
-              The founder spent two and a half decades in practitioner seats — public accounting audits, corporate FP&A, ERP implementations on some of the largest platforms in the market — watching the gap between what the software promised and what the work actually required. The gap never closed. It widened.
+              The company was built from experience in practitioner seats — public accounting audits, corporate FP&A, ERP implementations on some of the largest platforms in the market — watching the gap between what the software promised and what the work actually required. The gap never closed. It widened.
             </p>
             <p className="body-lg mb-8">
               Accuarion exists to close it. Our bet is that the next generation of financial software will be written by operators who then learned to ship code, not the other way around. That's a rare combination. It's also the whole company.
@@ -67,7 +57,7 @@ export default function About() {
               <div className="eyebrow mb-6">Based in</div>
               <p className="text-lg text-ink-primary mb-2">Utah, United States</p>
               <p className="text-sm text-ink-tertiary">
-                Operating independently. Not venture-backed. Solo-founded and customer-funded.
+                Operating independently. Not venture-backed.
               </p>
             </div>
           </div>

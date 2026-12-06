@@ -2,6 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------ */
+/* Theme tokens. Dark is the default; html.light swaps them. .force-dark */
+/* pins a subtree to the dark palette (product-screen mockups).         */
+/* ------------------------------------------------------------------ */
+:root,
+.force-dark {
+  --c-bg: 10 10 15;
+  --c-800: 17 17 26;
+  --c-700: 26 27 39;
+  --c-600: 36 38 56;
+  --c-ink-1: 245 245 247;
+  --c-ink-2: 168 169 180;
+  --c-ink-3: 107 108 120;
+  --c-contrast: 255 255 255;
+  --c-amber: 232 176 76;
+  --c-emerald-300: 110 231 183;
+  --c-emerald-400: 52 211 153;
+  --c-sky-300: 125 211 252;
+  --c-sky-400: 56 189 248;
+  --grad-a: #4F7DFF;
+  --grad-b: #93B4FF;
+  --grad-c: #E8B04C;
+  --aurora-blend: screen;
+  --aurora-filter: none;
+  color-scheme: dark;
+}
+html.light {
+  --c-bg: 247 246 242;
+  --c-800: 255 255 255;
+  --c-700: 238 237 232;
+  --c-600: 226 225 219;
+  --c-ink-1: 20 20 28;
+  --c-ink-2: 68 70 84;
+  --c-ink-3: 100 102 116;
+  --c-contrast: 20 20 40;
+  --c-amber: 180 83 9;
+  --c-emerald-300: 4 120 87;
+  --c-emerald-400: 16 185 129;
+  --c-sky-300: 3 105 161;
+  --c-sky-400: 14 165 233;
+  --grad-a: #2850E0;
+  --grad-b: #4F7DFF;
+  --grad-c: #B7791F;
+  --aurora-blend: multiply;
+  --aurora-filter: opacity(0.5) saturate(1.3);
+  color-scheme: light;
+}
+.force-dark {
+  color: rgb(var(--c-ink-1));
+}
+html.light .force-dark {
+  --c-bg: 10 10 15;
+  --c-800: 17 17 26;
+  --c-700: 26 27 39;
+  --c-600: 36 38 56;
+  --c-ink-1: 245 245 247;
+  --c-ink-2: 168 169 180;
+  --c-ink-3: 107 108 120;
+  --c-contrast: 255 255 255;
+  --c-amber: 232 176 76;
+  --c-emerald-300: 110 231 183;
+  --c-emerald-400: 52 211 153;
+  --c-sky-300: 125 211 252;
+  --c-sky-400: 56 189 248;
+  --grad-a: #4F7DFF;
+  --grad-b: #93B4FF;
+  --grad-c: #E8B04C;
+  --aurora-blend: screen;
+  --aurora-filter: none;
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -51,7 +123,7 @@
 
   /* Gradient underline text accent */
   .grad-text {
-    background: linear-gradient(135deg, #4F7DFF 0%, #93B4FF 45%, #E8B04C 100%);
+    background: linear-gradient(135deg, var(--grad-a) 0%, var(--grad-b) 45%, var(--grad-c) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -71,7 +143,8 @@
   /* Aurora backdrop blobs */
   .aurora-blob {
     @apply absolute rounded-full blur-3xl pointer-events-none;
-    mix-blend-mode: screen;
+    mix-blend-mode: var(--aurora-blend);
+    filter: blur(64px) var(--aurora-filter);
   }
 
   /* Ghost button */
@@ -102,7 +175,7 @@
   .card-gradient-border {
     position: relative;
     border-radius: 1rem;
-    background: #11111A;
+    background: rgb(var(--c-800));
   }
   .card-gradient-border::before {
     content: "";

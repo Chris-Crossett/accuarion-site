@@ -45,7 +45,7 @@ export default function Aurora() {
       <div
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse at center, transparent 40%, rgba(10, 10, 15, 0.7) 100%)',
+          background: 'radial-gradient(ellipse at center, transparent 40%, rgb(var(--c-bg) / 0.7) 100%)',
         }}
       />
     </div>

@@ -219,8 +219,8 @@ export default function ArcaTax() {
           <div className="card-gradient-border p-12 md:p-16 text-center max-w-3xl mx-auto">
             <h2 className="hl-md mb-6">Want to try it on your 2026 return?</h2>
             <p className="text-ink-secondary mb-10 max-w-xl mx-auto">
-              ArcaTax is in development and not yet publicly released. Ask for early access and you'll hear
-              from the founder when it's ready.
+              ArcaTax is in development and not yet publicly released. Ask for early access and we'll be in
+              touch when it's ready.
             </p>
             <a href={EARLY_ACCESS} className="btn-primary">
               Get early access

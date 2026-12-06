@@ -58,16 +58,6 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/accuarion/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink-secondary hover:text-ink-primary transition"
-                >
-                  LinkedIn
-                </a>
-              </li>
             </ul>
           </div>
         </div>

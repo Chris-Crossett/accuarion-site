@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 // Public page for ArcaCore. Deliberately generic: the underlying project
 // materials are a confidential, non-binding proposal. Do NOT add site
 // locations, counties, landowners, vendors, partners, reactor models,
-// capacities or financial figures here without Chris's explicit say-so.
+// capacities or financial figures here without explicit approval.
 const INQUIRE =
   'mailto:chris@accuarion.com?subject=ArcaCore%20inquiry&body=I%27d%20like%20to%20learn%20more%20about%20ArcaCore.'
 
@@ -197,7 +197,7 @@ export default function ArcaCore() {
             <h2 className="hl-md mb-6">Building the power behind AI?</h2>
             <p className="text-ink-secondary mb-10 max-w-xl mx-auto">
               If you're a prospective tenant, technology partner or capital partner, we'd like to hear
-              from you. Inquiries go straight to the founder.
+              from you. Every inquiry gets a direct reply.
             </p>
             <a href={INQUIRE} className="btn-primary">
               Start a conversation

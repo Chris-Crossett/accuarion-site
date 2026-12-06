@@ -8,7 +8,7 @@ export default function Contact() {
             Say <span className="grad-text italic">hello.</span>
           </h1>
           <p className="body-lg mt-8 max-w-xl reveal" style={{ animationDelay: '280ms' }}>
-            Questions about ArcaERP, ArcaTrust, institutional licensing, or something else entirely — we read everything.
+            Questions about ArcaERP, ArcaTrust, ArcaTax, ArcaCore, institutional licensing, or something else entirely — we read everything.
           </p>
         </div>
 
@@ -27,11 +27,10 @@ export default function Contact() {
             external
           />
           <ContactCard
-            label="LinkedIn"
-            headline="@accuarion"
-            href="https://www.linkedin.com/in/accuarion/"
-            hint="The founder's professional history, in full detail."
-            external
+            label="Partnerships"
+            headline="ArcaCore inquiries"
+            href="mailto:chris@accuarion.com?subject=ArcaCore%20inquiry"
+            hint="Prospective tenants, technology partners and capital partners."
           />
         </div>
 
@@ -39,7 +38,7 @@ export default function Contact() {
         <div className="mt-24 pt-10 border-t border-white/10 max-w-2xl">
           <div className="eyebrow mb-4">A note on response times</div>
           <p className="text-ink-secondary leading-relaxed">
-            Accuarion is a focused operation — a founder-led company with real customers to serve. Replies usually arrive within one or two business days. If you're reaching out about a specific product issue, please mention the product name and, if applicable, your tenant or account.
+            Accuarion is a focused company with real customers to serve. Replies usually arrive within one or two business days. If you're reaching out about a specific product issue, please mention the product name and, if applicable, your tenant or account.
           </p>
         </div>
       </div>
