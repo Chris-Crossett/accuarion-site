@@ -21,7 +21,7 @@ export default function ArcaTrust() {
           <div className="grid md:grid-cols-12 gap-8 items-end">
             <div className="md:col-span-8">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-accent mb-6 reveal">
-                ◐ Coming Q2 2026 · Pre-launch
+                ◐ Pre-launch · Waitlist open
               </div>
               <h1 className="hl-xl reveal" style={{ animationDelay: '100ms' }}>
                 ArcaTrust
@@ -285,7 +285,7 @@ export default function ArcaTrust() {
           <div className="card-gradient-border p-12 md:p-16 text-center max-w-3xl mx-auto">
             <h2 className="hl-md mb-6">Be on the list when it ships.</h2>
             <p className="text-ink-secondary mb-10 max-w-xl mx-auto">
-              ArcaTrust launches Q2 2026. Waitlist members get early access, lifetime-locked pricing,
+              Waitlist members get early access, lifetime-locked pricing,
               and direct lines to the founder during onboarding.
             </p>
             <a

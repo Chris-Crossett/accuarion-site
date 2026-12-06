@@ -6,14 +6,14 @@ export default function Products() {
       <div className="container-accu">
         {/* Title */}
         <div className="mb-20 max-w-3xl">
-          <div className="eyebrow mb-6 reveal">Portfolio · 03</div>
+          <div className="eyebrow mb-6 reveal">Portfolio</div>
           <h1 className="hl-xl reveal" style={{ animationDelay: '100ms' }}>
-            Two products. <span className="grad-text italic">Focused.</span>
+            Focused products. <span className="grad-text italic">One philosophy.</span>
           </h1>
           <p className="body-lg mt-8 max-w-xl reveal" style={{ animationDelay: '280ms' }}>
-            One for the business. One for the household. Both built on the same conviction:
-            financial software should feel like it was made by someone who understands what
-            the numbers mean.
+            One for the business. One for the household. One for tax season. And one for the power and
+            compute behind AI. All built on the same conviction: model the whole system honestly, the way
+            someone who understands what the numbers mean would.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ export default function Products() {
           <ProductIndexCard
             to="/products/arcatrust"
             name="ArcaTrust"
-            status="COMING Q2 2026"
+            status="PRE-LAUNCH"
             statusColor="soon"
             blurb="A household finance platform you'd actually trust with your data. Envelope budgeting, Plaid-connected accounts, AI coaching, and an institutional tier for banks and credit unions."
             stats={[
@@ -47,15 +47,43 @@ export default function Products() {
             accentFrom="#E8B04C"
             accentTo="#F5C97B"
           />
+          <ProductIndexCard
+            to="/products/arcatax"
+            name="ArcaTax"
+            status="IN DEVELOPMENT"
+            statusColor="dev"
+            blurb="A local-first federal tax engine for Form 1040. Claude runs the interview and enters your documents; deterministic code does every calculation; your files never leave your computer."
+            stats={[
+              { n: '1040', label: '+ Sched. A–E' },
+              { n: '0', label: 'AI-computed figures' },
+              { n: 'Local', label: 'Your files' },
+            ]}
+            accentFrom="#38BDF8"
+            accentTo="#93E0FF"
+          />
+          <ProductIndexCard
+            to="/products/arcacore"
+            name="ArcaCore"
+            status="EARLY DEVELOPMENT"
+            statusColor="dev"
+            blurb="Power and compute, built together. Campuses that pair on-site advanced nuclear generation with a secure, below-grade AI compute vault, so capacity doesn't wait on the grid."
+            stats={[
+              { n: 'Behind', label: 'the meter' },
+              { n: 'Modular', label: 'Power pods' },
+              { n: 'Zero', label: 'Cooling water' },
+            ]}
+            accentFrom="#34D399"
+            accentTo="#A7F3D0"
+          />
         </div>
 
         {/* Bottom philosophy strip */}
         <div className="mt-20 pt-16 border-t border-white/10 max-w-2xl">
-          <div className="eyebrow mb-4">Two products. One philosophy.</div>
+          <div className="eyebrow mb-4">One philosophy</div>
           <p className="text-ink-secondary leading-relaxed">
-            ArcaERP runs a business. ArcaTrust runs a household. Both are built on the same
-            principle — financial software should be designed by people who've actually worked
-            with the numbers, not by people who learned accounting from a tutorial.
+            ArcaERP runs a business. ArcaTrust runs a household. ArcaTax prepares the return.
+            ArcaCore powers the compute. All four are built on the same principle: they should be designed by people who've actually
+            worked with the numbers, not by people who learned them from a tutorial.
           </p>
         </div>
       </div>
@@ -67,7 +95,9 @@ function ProductIndexCard({ to, name, status, statusColor, blurb, stats, accentF
   const statusClass =
     statusColor === 'live'
       ? 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20'
-      : 'bg-amber-accent/10 text-amber-accent border-amber-accent/30'
+      : statusColor === 'dev'
+        ? 'bg-sky-400/10 text-sky-300 border-sky-400/20'
+        : 'bg-amber-accent/10 text-amber-accent border-amber-accent/30'
 
   return (
     <Link

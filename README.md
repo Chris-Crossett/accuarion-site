@@ -1,19 +1,23 @@
 # Accuarion — Company Website
 
-Single-page app for **accuarion.com**, the parent company of ArcaERP and ArcaTrust.
+Single-page app for **accuarion.com**, the parent company of ArcaERP, ArcaTrust, ArcaTax and ArcaCore.
 
-- **Stack:** React 18, Vite, Tailwind CSS, React Router (HashRouter)
+- **Stack:** React 18, Vite, Tailwind CSS, React Router (BrowserRouter)
 - **Hosted:** GitHub Pages + Cloudflare DNS
 - **Cost:** $0/mo
 
 ## Routes
 
 - `/` — Home (hero, positioning, products)
-- `/#/about` — Founder story & approach to AI
-- `/#/products` — Detailed product showcase
-- `/#/contact` — Email + LinkedIn
+- `/about` — Founder story & approach to AI
+- `/products` — Product index
+- `/products/arcaerp` — ArcaERP (live)
+- `/products/arcatrust` — ArcaTrust (pre-launch, waitlist)
+- `/products/arcatax` — ArcaTax (in development; local-first Form 1040 engine)
+- `/products/arcacore` — ArcaCore (early development; deliberately generic, see the note at the top of `src/pages/ArcaCore.jsx`)
+- `/contact` — Email + LinkedIn
 
-Using HashRouter (URLs with `#/`) so client-side routing works on GitHub Pages without server rewrites.
+Clean URLs on GitHub Pages use the `public/404.html` redirect trick described in `src/main.jsx`.
 
 ## Dev
 

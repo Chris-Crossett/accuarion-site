@@ -13,7 +13,7 @@ export default function Footer() {
               <span className="font-display text-base tracking-tight">Accuarion</span>
             </div>
             <p className="text-sm text-ink-tertiary leading-relaxed">
-              Parent company of ArcaERP and ArcaTrust. Based in Utah. Building AI-native financial software for operators who understand what the numbers actually mean.
+              Parent company of ArcaERP, ArcaTrust, ArcaTax and ArcaCore. Based in Utah. Building AI-native financial software, and the infrastructure AI runs on, for operators who understand what the numbers actually mean.
             </p>
           </div>
 
@@ -29,6 +29,16 @@ export default function Footer() {
               <li>
                 <Link to="/products/arcatrust" className="text-ink-secondary hover:text-ink-primary transition">
                   ArcaTrust
+                </Link>
+              </li>
+              <li>
+                <Link to="/products/arcatax" className="text-ink-secondary hover:text-ink-primary transition">
+                  ArcaTax
+                </Link>
+              </li>
+              <li>
+                <Link to="/products/arcacore" className="text-ink-secondary hover:text-ink-primary transition">
+                  ArcaCore
                 </Link>
               </li>
             </ul>

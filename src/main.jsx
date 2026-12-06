@@ -7,6 +7,8 @@ import About from './pages/About.jsx'
 import Products from './pages/Products.jsx'
 import ArcaERP from './pages/ArcaERP.jsx'
 import ArcaTrust from './pages/ArcaTrust.jsx'
+import ArcaTax from './pages/ArcaTax.jsx'
+import ArcaCore from './pages/ArcaCore.jsx'
 import Contact from './pages/Contact.jsx'
 import './index.css'
 
@@ -25,6 +27,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="products" element={<Products />} />
           <Route path="products/arcaerp" element={<ArcaERP />} />
           <Route path="products/arcatrust" element={<ArcaTrust />} />
+          <Route path="products/arcatax" element={<ArcaTax />} />
+          <Route path="products/arcacore" element={<ArcaCore />} />
           <Route path="contact" element={<Contact />} />
         </Route>
       </Routes>

@@ -22,6 +22,18 @@ const PRODUCT_LINKS = [
     blurb: 'Household finance, done right',
     status: 'soon',
   },
+  {
+    to: '/products/arcatax',
+    name: 'ArcaTax',
+    blurb: 'Local-first Form 1040 engine',
+    status: 'dev',
+  },
+  {
+    to: '/products/arcacore',
+    name: 'ArcaCore',
+    blurb: 'Power & compute for AI',
+    status: 'dev',
+  },
 ]
 
 export default function Nav() {
@@ -284,10 +296,18 @@ function ProductsDropdown() {
 }
 
 // ----------------------------------------------------------------
-// Status dot — green for live, amber for upcoming
+// Status dot — green for live, amber for pre-launch, sky for in development
 // ----------------------------------------------------------------
 
 function StatusDot({ status }) {
+  if (status === 'dev') {
+    return (
+      <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] text-sky-300">
+        <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+        In dev
+      </span>
+    )
+  }
   if (status === 'live') {
     return (
       <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] text-emerald-300">
@@ -299,7 +319,7 @@ function StatusDot({ status }) {
   return (
     <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] text-amber-accent">
       <span className="w-1.5 h-1.5 rounded-full bg-amber-accent" />
-      Q2 ’26
+      Pre-launch
     </span>
   )
 }

@@ -50,7 +50,9 @@ export default function Home() {
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-tertiary">
                   <span><span className="text-ink-primary">25 yrs</span> · operator experience</span>
                   <span><span className="text-emerald-300">●</span> ArcaERP live</span>
-                  <span><span className="text-amber-accent">◐</span> ArcaTrust Q2 ’26</span>
+                  <span><span className="text-amber-accent">◐</span> ArcaTrust pre-launch</span>
+                  <span><span className="text-sky-300">◐</span> ArcaTax in development</span>
+                  <span><span className="text-sky-300">◐</span> ArcaCore early development</span>
                   <span>Solo-founded · customer-funded</span>
                 </div>
               </div>
@@ -83,7 +85,7 @@ export default function Home() {
             <Positioning
               eyebrow="Principle 03"
               title="Small surface, high leverage"
-              body="We ship two focused products — ArcaERP for operating a business, ArcaTrust for running a household — and we make them exceptional. No sprawling suite, no feature bingo."
+              body="We ship a few focused products — ArcaERP for operating a business, ArcaTrust for running a household, ArcaTax for preparing the return, ArcaCore for powering AI compute — and we make them exceptional. No sprawling suite, no feature bingo."
             />
           </div>
         </div>
@@ -97,7 +99,7 @@ export default function Home() {
           <div className="mb-14">
             <div className="eyebrow mb-4">Portfolio</div>
             <h2 className="hl-lg max-w-2xl">
-              Two products. Both serious about the <span className="italic">fundamentals.</span>
+              Focused products. All serious about the <span className="italic">fundamentals.</span>
             </h2>
           </div>
 
@@ -115,13 +117,35 @@ export default function Home() {
             />
             <ProductCard
               name="ArcaTrust"
-              status="COMING Q2 2026"
+              status="PRE-LAUNCH"
               statusColor="soon"
               blurb="A household finance platform you'd actually trust with your data. Envelope budgeting, Plaid-connected accounts, AI coaching, and an institutional tier for banks and credit unions."
               cta="Join the waitlist"
               href="mailto:chris@accuarion.com?subject=ArcaTrust%20waitlist&body=Please%20add%20me%20to%20the%20ArcaTrust%20waitlist."
               accentFrom="#E8B04C"
               accentTo="#F5C97B"
+            />
+            <ProductCard
+              name="ArcaTax"
+              status="IN DEVELOPMENT"
+              statusColor="dev"
+              blurb="A local-first Form 1040 engine. Claude runs the interview; deterministic code does every calculation; your tax documents never leave your computer."
+              cta="See how it works"
+              href="/products/arcatax"
+              internal
+              accentFrom="#38BDF8"
+              accentTo="#93E0FF"
+            />
+            <ProductCard
+              name="ArcaCore"
+              status="EARLY DEVELOPMENT"
+              statusColor="dev"
+              blurb="Power and compute, built together: on-site advanced nuclear generation paired with a secure, below-grade AI compute vault, so capacity doesn't wait on the grid."
+              cta="See the concept"
+              href="/products/arcacore"
+              internal
+              accentFrom="#34D399"
+              accentTo="#A7F3D0"
             />
           </div>
         </div>
@@ -146,11 +170,15 @@ function Positioning({ eyebrow, title, body }) {
   )
 }
 
-function ProductCard({ name, status, statusColor, blurb, cta, href, external, accentFrom, accentTo }) {
+function ProductCard({ name, status, statusColor, blurb, cta, href, external, internal, accentFrom, accentTo }) {
   const statusClass =
     statusColor === 'live'
       ? 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20'
-      : 'bg-amber-accent/10 text-amber-accent border-amber-accent/30'
+      : statusColor === 'dev'
+        ? 'bg-sky-400/10 text-sky-300 border-sky-400/20'
+        : 'bg-amber-accent/10 text-amber-accent border-amber-accent/30'
+  const ctaClass =
+    'inline-flex items-center gap-2 text-sm font-medium text-ink-primary border-b border-white/20 pb-0.5 hover:border-white/60 transition'
 
   return (
     <div className="card-gradient-border p-8 md:p-10 group">
@@ -169,16 +197,25 @@ function ProductCard({ name, status, statusColor, blurb, cta, href, external, ac
 
       <p className="text-ink-secondary leading-relaxed mb-8 min-h-[7rem]">{blurb}</p>
 
-      <a
-        href={href}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className="inline-flex items-center gap-2 text-sm font-medium text-ink-primary border-b border-white/20 pb-0.5 hover:border-white/60 transition"
-      >
-        {cta}
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M7 17 17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </a>
+      {internal ? (
+        <Link to={href} className={ctaClass}>
+          {cta}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </Link>
+      ) : (
+        <a
+          href={href}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          className={ctaClass}
+        >
+          {cta}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M7 17 17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </a>
+      )}
     </div>
   )
 }
