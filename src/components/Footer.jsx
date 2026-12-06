@@ -74,7 +74,7 @@ export default function Footer() {
 
         <div className="mt-14 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <p className="text-xs text-ink-tertiary">
-            © {new Date().getFullYear()} Accuarion LLC. All rights reserved.
+            © {new Date().getFullYear()} Accuarion, Inc. All rights reserved.
           </p>
           <p className="text-xs text-ink-tertiary font-mono">
             AI · Finance · Software
