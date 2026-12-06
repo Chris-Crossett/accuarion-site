@@ -22,7 +22,7 @@ export default function Home() {
                 className="hl-xl reveal"
                 style={{ animationDelay: '100ms', maxWidth: '13ch' }}
               >
-                Financial software, <span className="grad-text italic font-display">built right.</span>
+                Advancing the world, <span className="grad-text italic font-display">built right.</span>
               </h1>
 
               {/* Subhead */}
