@@ -14,7 +14,7 @@ export default function Home() {
               {/* Eyebrow row */}
               <div className="flex items-center justify-between mb-8 reveal" style={{ animationDelay: '0ms' }}>
                 <div className="eyebrow">Accuarion / 01</div>
-                <div className="eyebrow hidden sm:block">Est. Utah · 2024</div>
+                <div className="eyebrow hidden sm:block">Est. Utah · 2018</div>
               </div>
 
               {/* Headline */}
