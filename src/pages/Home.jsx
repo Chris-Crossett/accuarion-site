@@ -227,7 +227,7 @@ function ProductCard({ name, status, statusColor, blurb, cta, href, external, in
 
 function LedgerArtifact() {
   return (
-    <div className="card-gradient-border p-5">
+    <div className="card-gradient-border p-5" role="img" aria-label="Illustration: an ArcaERP journal entry flagged by anomaly detection">
       <div className="rounded-[0.85rem] bg-obsidian-900/80 backdrop-blur-sm overflow-hidden">
 
         {/* Header bar */}
@@ -246,7 +246,7 @@ function LedgerArtifact() {
           <JERow account="2110 · Accounts Payable" credit="48,250.00" />
           <div className="h-px bg-white/5 my-1" />
           <div className="flex justify-between font-mono text-[11px] text-ink-tertiary">
-            <span>Memo: Q2 conference sponsorship — Stripe Sessions</span>
+            <span>Memo: Q2 conference sponsorship</span>
             <span>USD</span>
           </div>
         </div>
@@ -262,7 +262,7 @@ function LedgerArtifact() {
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-accent">
                   Anomaly · 87% confidence
                 </div>
-                <div className="font-mono text-[10px] text-ink-tertiary whitespace-nowrap">model v3.2 · per-tenant</div>
+                <div className="font-mono text-[10px] text-ink-tertiary whitespace-nowrap">per-tenant baseline</div>
               </div>
               <div className="text-[13px] text-ink-primary leading-relaxed">
                 Amount is 3.4× the trailing 12-month median for account <span style={{ fontVariantNumeric: 'tabular-nums' }}>6210</span>.
@@ -271,8 +271,8 @@ function LedgerArtifact() {
                 Three similar entries in March cleared at $11–14k. Vendor and memo also new this fiscal year.
               </div>
               <div className="mt-3 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]">
-                <button className="px-2.5 py-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">Approve</button>
-                <button className="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] text-ink-secondary">Open in audit log</button>
+                <span className="px-2.5 py-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">Approve</span>
+                <span className="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.03] text-ink-secondary">Open in audit log</span>
               </div>
             </div>
           </div>
@@ -286,7 +286,7 @@ function LedgerArtifact() {
       </div>
 
       <div className="mt-3 px-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-tertiary">
-        Live · ArcaERP · Anomaly detection
+        Illustration · ArcaERP anomaly detection
       </div>
     </div>
   )

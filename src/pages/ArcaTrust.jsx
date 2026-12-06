@@ -203,28 +203,42 @@ export default function ArcaTrust() {
       </section>
 
       {/* ============================================================ */}
-      {/* COMPARISON TABLE                                               */}
+      {/* WHY — what the product does; no named competitors or scores  */}
       {/* ============================================================ */}
       <section className="py-24">
         <div className="container-accu">
           <div className="mb-16 max-w-2xl">
-            <div className="eyebrow mb-4">Honest comparison</div>
+            <div className="eyebrow mb-4">Why ArcaTrust</div>
             <h2 className="hl-lg">
-              How we <span className="italic">stack up.</span>
+              What makes it <span className="italic">different.</span>
             </h2>
             <p className="body-lg mt-8">
-              We've used these apps. We've built around their limitations. Here's the honest read.
+              The principles ArcaTrust is being built on.
             </p>
           </div>
 
-          <div className="overflow-x-auto -mx-6 sm:-mx-10 lg:-mx-12 px-6 sm:px-10 lg:px-12">
-            <ComparisonTable />
+          <div className="space-y-px">
+            <Why
+              n="01"
+              title="Envelope budgeting, done properly"
+              body="Give every dollar a job across every account you hold, from checking and credit cards to HSAs, 529s and investments."
+            />
+            <Why
+              n="02"
+              title="AI grounded in your own ledger"
+              body="Coaching, anomaly alerts and forecasts based on your accounts and your goals, never generic advice."
+            />
+            <Why
+              n="03"
+              title="Privacy that is not for sale"
+              body="Encrypted at rest, isolated per household, and your transaction data is never sold, shared or aggregated, under any tier."
+            />
+            <Why
+              n="04"
+              title="Built for institutions too"
+              body="A white-label tier lets banks and credit unions offer budgeting to members without handing the relationship to a third party."
+            />
           </div>
-
-          <p className="mt-8 text-xs text-ink-tertiary max-w-2xl font-mono leading-relaxed">
-            Comparisons reflect publicly available product information as of May 2026. Competitors evolve;
-            we'll update this table as they do. If you spot something out of date, email <a href="mailto:chris@accuarion.com" className="underline hover:text-ink-secondary">chris@accuarion.com</a>.
-          </p>
         </div>
       </section>
 
@@ -239,8 +253,7 @@ export default function ArcaTrust() {
               Three tiers. <span className="italic">Clear stakes.</span>
             </h2>
             <p className="body-lg mt-8">
-              Pricing publishes at launch. Join the waitlist for early-access pricing — locked in
-              for the lifetime of the household account.
+              Pricing publishes at launch. Join the waitlist for early access.
             </p>
           </div>
 
@@ -285,8 +298,7 @@ export default function ArcaTrust() {
           <div className="card-gradient-border p-12 md:p-16 text-center max-w-3xl mx-auto">
             <h2 className="hl-md mb-6">Be on the list when it ships.</h2>
             <p className="text-ink-secondary mb-10 max-w-xl mx-auto">
-              Waitlist members get early access, lifetime-locked pricing,
-              and direct support during onboarding.
+              Waitlist members get early access and priority onboarding.
             </p>
             <a
               href="mailto:chris@accuarion.com?subject=ArcaTrust%20waitlist&body=Please%20add%20me%20to%20the%20ArcaTrust%20waitlist."
@@ -393,204 +405,6 @@ function TierCard({ name, positioning, features, featured }) {
           </li>
         ))}
       </ul>
-    </div>
-  )
-}
-
-// ============================================================
-// COMPARISON TABLE — Bold: capability heatmap + wins/parity/gaps KPI rail
-// ============================================================
-
-function ComparisonTable() {
-  const competitors = ['ArcaTrust', 'YNAB', 'Monarch', 'Copilot', 'Rocket Money', 'EveryDollar']
-  const rows = [
-    { label: 'True envelope budgeting', vals: ['Native', 'Native', 'Limited', 'Limited', 'No', 'Native'] },
-    { label: 'AI coaching on your data', vals: ['Native', 'No', 'Limited', 'No', 'No', 'No'] },
-    { label: 'Anomaly detection', vals: ['Native', 'No', 'Limited', 'Limited', 'Limited', 'No'] },
-    { label: 'Plaid-direct connectivity', vals: ['Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Limited'] },
-    { label: 'Cashflow forecasting', vals: ['Native', 'Limited', 'Yes', 'Limited', 'No', 'No'] },
-    { label: 'Receipt OCR', vals: ['Native', 'No', 'No', 'No', 'No', 'No'] },
-    { label: 'Bill pay hub', vals: ['Native', 'Limited', 'Yes', 'Yes', 'Yes', 'Limited'] },
-    { label: 'Sells transaction data', vals: ['No', 'No', 'No', 'No', 'Yes', 'No'] },
-    { label: 'White-label tier (banks/CUs)', vals: ['Yes', 'No', 'No', 'No', 'No', 'No'] },
-    { label: 'Built by finance practitioners', vals: ['Yes', 'No', 'No', 'No', 'No', 'No'] },
-  ]
-
-  // Special handling: "Sells transaction data" — for ArcaTrust, "No" is the win
-  // (we reverse the sense so it scores as a high capability)
-  const isReversed = (label) => label === 'Sells transaction data'
-
-  const adjustedScore = (label, val) => {
-    const s = score(val)
-    if (isReversed(label)) {
-      // No (best) = 3, Yes (worst) = 0
-      if (val === 'No') return 3
-      if (val === 'Yes') return 0
-    }
-    return s
-  }
-
-  // Compute win/parity/gap totals for ArcaTrust vs all competitors combined
-  let arcaWinsTotal = 0, arcaParityTotal = 0, arcaGapsTotal = 0
-  rows.forEach((r) => {
-    const ours = adjustedScore(r.label, r.vals[0])
-    for (let ci = 1; ci < r.vals.length; ci++) {
-      const theirs = adjustedScore(r.label, r.vals[ci])
-      if (ours > theirs) arcaWinsTotal++
-      else if (ours === theirs) arcaParityTotal++
-      else arcaGapsTotal++
-    }
-  })
-
-  return (
-    <div className="min-w-[860px]">
-      {/* KPI rail */}
-      <div className="mb-8 grid grid-cols-3 gap-3 max-w-md ml-auto">
-        <KpiTile n={arcaWinsTotal} label="Wins" tone="win" />
-        <KpiTile n={arcaParityTotal} label="Parity" tone="parity" />
-        <KpiTile n={arcaGapsTotal} label="Gaps" tone="gap" />
-      </div>
-
-      {/* Heatmap */}
-      <div
-        className="grid"
-        style={{
-          gridTemplateColumns: 'minmax(220px, 1.6fr) repeat(6, 1fr)',
-          gap: 4,
-        }}
-      >
-        {/* Header row */}
-        <div />
-        {competitors.map((c, i) => (
-          <div key={c} className="text-center pb-3">
-            <div
-              className={`text-[13px] ${
-                i === 0
-                  ? 'font-display text-ink-primary tracking-tight'
-                  : 'text-ink-secondary'
-              }`}
-            >
-              {c}
-            </div>
-            {i === 0 && (
-              <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-amber-accent mt-0.5">★ Hero</div>
-            )}
-          </div>
-        ))}
-
-        {/* Rows */}
-        {rows.map((row, ri) => (
-          <RowGroup key={row.label} row={row} index={ri} adjustedScore={adjustedScore} />
-        ))}
-      </div>
-
-      {/* Legend */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-tertiary">
-        <span>Cell intensity = capability depth</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={0} /> absent</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={1} /> limited</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={2} /> standard</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={3} /> native</span>
-      </div>
-    </div>
-  )
-}
-
-// 0 = absent, 1 = limited/basic, 2 = present, 3 = native/best
-function score(v) {
-  const s = String(v).toLowerCase()
-  if (['no'].includes(s)) return 0
-  if (['limited', 'basic', 'add-on'].some((k) => s === k)) return 1
-  if (['yes'].some((k) => s === k)) return 2
-  if (['native'].includes(s)) return 3
-  return 2
-}
-
-function RowGroup({ row, index, adjustedScore }) {
-  return (
-    <>
-      <div className="flex items-center pr-3" style={{ minHeight: 48 }}>
-        <span className="font-mono text-[10px] text-ink-tertiary mr-3" style={{ fontVariantNumeric: 'tabular-nums' }}>
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <span className="text-[13px] text-ink-primary tracking-tight">{row.label}</span>
-      </div>
-      {row.vals.map((v, ci) => {
-        const s = adjustedScore(row.label, v)
-        return <HeatCell key={ci} score={s} value={v} hero={ci === 0} />
-      })}
-    </>
-  )
-}
-
-function HeatCell({ score, value, hero }) {
-  // Hero column uses the gradient family; competitors use neutral white-alpha.
-  const heroBg = [
-    'rgb(var(--c-contrast) / .02)',
-    'linear-gradient(135deg, rgba(232,176,76,.18), rgba(79,125,255,.10))',
-    'linear-gradient(135deg, rgba(232,176,76,.32), rgba(79,125,255,.18))',
-    'linear-gradient(135deg, rgba(232,176,76,.55), rgba(79,125,255,.42))',
-  ][score]
-  const neutralBg = [
-    'rgb(var(--c-contrast) / .02)',
-    'rgb(var(--c-contrast) / .07)',
-    'rgb(var(--c-contrast) / .14)',
-    'rgb(var(--c-contrast) / .24)',
-  ][score]
-  const bg = hero ? heroBg : neutralBg
-  const text = hero ? 'text-ink-primary' : score >= 2 ? 'text-ink-primary' : 'text-ink-tertiary'
-  const border = hero ? '1px solid rgba(232,176,76,.25)' : '1px solid rgb(var(--c-contrast) / .05)'
-
-  return (
-    <div
-      className={`flex items-center justify-center text-[11px] font-mono uppercase tracking-[0.14em] ${text}`}
-      style={{
-        background: bg,
-        border,
-        borderRadius: 6,
-        minHeight: 48,
-        padding: '0 8px',
-        textAlign: 'center',
-        fontVariantNumeric: 'tabular-nums',
-      }}
-    >
-      {value}
-    </div>
-  )
-}
-
-function HeatSwatch({ v }) {
-  const bg = [
-    'rgb(var(--c-contrast) / .04)',
-    'rgb(var(--c-contrast) / .10)',
-    'rgb(var(--c-contrast) / .20)',
-    'rgb(var(--c-contrast) / .36)',
-  ][v]
-  return (
-    <span
-      style={{
-        display: 'inline-block',
-        width: 14,
-        height: 14,
-        borderRadius: 3,
-        background: bg,
-        border: '1px solid rgb(var(--c-contrast) / .08)',
-      }}
-    />
-  )
-}
-
-function KpiTile({ n, label, tone }) {
-  const color =
-    tone === 'win' ? 'text-emerald-300' :
-    tone === 'gap' ? 'text-amber-accent' :
-    'text-ink-secondary'
-  return (
-    <div className="bg-obsidian-800/60 border border-white/5 rounded-lg px-4 py-3">
-      <div className={`font-display text-3xl tracking-tight ${color}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
-        {n}
-      </div>
-      <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-tertiary mt-1">{label}</div>
     </div>
   )
 }
@@ -757,5 +571,15 @@ function NetWorthMockup() {
         </g>
       ))}
     </svg>
+  )
+}
+
+function Why({ n, title, body }) {
+  return (
+    <div className="grid md:grid-cols-12 gap-4 md:gap-8 py-8 border-t border-white/5">
+      <div className="md:col-span-1 font-mono text-xs text-ink-tertiary pt-1">{n}</div>
+      <h3 className="md:col-span-4 font-display text-xl md:text-2xl tracking-tight text-ink-primary">{title}</h3>
+      <p className="md:col-span-7 text-ink-secondary leading-relaxed">{body}</p>
+    </div>
   )
 }

@@ -10,6 +10,7 @@ import ArcaTrust from './pages/ArcaTrust.jsx'
 import ArcaTax from './pages/ArcaTax.jsx'
 import ArcaCore from './pages/ArcaCore.jsx'
 import Contact from './pages/Contact.jsx'
+import { Privacy, Terms } from './pages/Legal.jsx'
 import './index.css'
 
 // BrowserRouter gives us clean URLs (e.g. /products/arcaerp).
@@ -30,6 +31,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="products/arcatax" element={<ArcaTax />} />
           <Route path="products/arcacore" element={<ArcaCore />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="terms" element={<Terms />} />
         </Route>
       </Routes>
     </BrowserRouter>

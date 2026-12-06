@@ -78,7 +78,7 @@ export default function ArcaERP() {
             <UseCase
               tag="ICP · 01"
               title="QBO graduates"
-              body="You're a Series A or B SaaS company. QuickBooks Online is buckling — multi-entity, deferred revenue, ARR waterfalls, and revenue recognition were never its job. NetSuite quoted you $80k. We're the smart middle."
+              body="You're a Series A or B SaaS company. QuickBooks Online is buckling — multi-entity, deferred revenue, ARR waterfalls, and revenue recognition were never its job. Enterprise ERP is more system, and more cost, than you need. We're the smart middle."
               tags={['SaaS', 'Multi-entity', 'Series A–B']}
             />
             <UseCase
@@ -208,29 +208,47 @@ export default function ArcaERP() {
       </section>
 
       {/* ============================================================ */}
-      {/* COMPARISON TABLE                                               */}
+      {/* WHY — what the product does; no named competitors or scores  */}
       {/* ============================================================ */}
       <section className="py-24">
         <div className="container-accu">
           <div className="mb-16 max-w-2xl">
-            <div className="eyebrow mb-4">Honest comparison</div>
+            <div className="eyebrow mb-4">Why ArcaERP</div>
             <h2 className="hl-lg">
-              How we <span className="italic">stack up.</span>
+              Built the way <span className="italic">accounting works.</span>
             </h2>
             <p className="body-lg mt-8">
-              We've implemented these systems for real customers. Here's the
-              honest read on where each lands.
+              Not a feature checklist. These are rules the product is built on.
             </p>
           </div>
 
-          <div className="overflow-x-auto -mx-6 sm:-mx-10 lg:-mx-12 px-6 sm:px-10 lg:px-12">
-            <ComparisonTable />
+          <div className="space-y-px">
+            <Why
+              n="01"
+              title="One platform, eighteen modules"
+              body="Finance, supply chain, CRM, HR and payroll, planning, compliance, analytics and more, with 141 functional areas. One ledger underneath all of it, so there is nothing to reconcile between systems."
+            />
+            <Why
+              n="02"
+              title="A ledger you can audit"
+              body="Posted financial and inventory transactions are never edited or deleted. Corrections are made with reversing entries, so the audit trail stays complete."
+            />
+            <Why
+              n="03"
+              title="AI that never moves money"
+              body="AI can draft a payment run or propose a refund. A person always releases it. That rule is enforced in code, not left to a setting."
+            />
+            <Why
+              n="04"
+              title="Your data, isolated"
+              body="Every record belongs to one tenant, and database-level row security keeps one company from ever seeing another company’s data."
+            />
+            <Why
+              n="05"
+              title="No numbers it cannot back up"
+              body="If ArcaERP cannot get the real figure, the screen says so. It never fills the gap with a placeholder that looks like an answer."
+            />
           </div>
-
-          <p className="mt-8 text-xs text-ink-tertiary max-w-2xl font-mono leading-relaxed">
-            Comparisons reflect publicly available product information as of May 2026. Competitors evolve;
-            we'll update this table as they do. If you spot something out of date, email <a href="mailto:chris@accuarion.com" className="underline hover:text-ink-secondary">chris@accuarion.com</a>.
-          </p>
         </div>
       </section>
 
@@ -413,189 +431,6 @@ function TierCard({ name, positioning, features, featured }) {
 }
 
 // ============================================================
-// COMPARISON TABLE — Bold: capability heatmap + wins/parity/gaps KPI rail
-// ============================================================
-
-function ComparisonTable() {
-  const competitors = ['ArcaERP', 'QuickBooks Online', 'NetSuite', 'Sage Intacct', 'Acumatica']
-  const rows = [
-    { label: 'Multi-entity consolidations', vals: ['Native', 'Limited', 'Native', 'Native', 'Native'] },
-    { label: 'Unlimited users', vals: ['Yes', 'No', 'No', 'No', 'Yes'] },
-    { label: 'AI anomaly detection', vals: ['Native', 'No', 'Add-on', 'Limited', 'No'] },
-    { label: 'AI bank rec matching', vals: ['Native', 'Basic', 'Basic', 'Basic', 'Basic'] },
-    { label: 'AI narrative generation', vals: ['Native', 'No', 'No', 'No', 'No'] },
-    { label: 'Embedded payroll', vals: ['Native', 'Add-on', 'Add-on', 'Add-on', 'Limited'] },
-    { label: 'Implementation time', vals: ['Days', 'Hours', 'Months', 'Months', 'Weeks–months'] },
-    { label: 'Typical entry price', vals: ['$', '$', '$$$$', '$$$', '$$$'] },
-    { label: 'Source-available', vals: ['Roadmap', 'No', 'No', 'No', 'No'] },
-  ]
-
-  // Compute win / parity / gap totals for ArcaERP vs all competitors combined
-  let arcaWinsTotal = 0, arcaParityTotal = 0, arcaGapsTotal = 0
-  rows.forEach((r) => {
-    const ours = score(r.vals[0])
-    for (let ci = 1; ci < r.vals.length; ci++) {
-      const theirs = score(r.vals[ci])
-      if (ours > theirs) arcaWinsTotal++
-      else if (ours === theirs) arcaParityTotal++
-      else arcaGapsTotal++
-    }
-  })
-
-  return (
-    <div className="min-w-[760px]">
-      {/* KPI rail */}
-      <div className="mb-8 grid grid-cols-3 gap-3 max-w-md ml-auto">
-        <KpiTile n={arcaWinsTotal} label="Wins" tone="win" />
-        <KpiTile n={arcaParityTotal} label="Parity" tone="parity" />
-        <KpiTile n={arcaGapsTotal} label="Gaps" tone="gap" />
-      </div>
-
-      {/* Heatmap */}
-      <div
-        className="grid"
-        style={{
-          gridTemplateColumns: 'minmax(220px, 1.6fr) repeat(5, 1fr)',
-          gap: 4,
-        }}
-      >
-        {/* Header row */}
-        <div />
-        {competitors.map((c, i) => (
-          <div key={c} className="text-center pb-3">
-            <div
-              className={`text-[13px] ${
-                i === 0
-                  ? 'font-display text-ink-primary tracking-tight'
-                  : 'text-ink-secondary'
-              }`}
-            >
-              {c}
-            </div>
-            {i === 0 && (
-              <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-amber-accent mt-0.5">★ Hero</div>
-            )}
-          </div>
-        ))}
-
-        {/* Rows */}
-        {rows.map((row, ri) => (
-          <RowGroup key={row.label} row={row} index={ri} />
-        ))}
-      </div>
-
-      {/* Legend */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-tertiary">
-        <span>Cell intensity = capability depth</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={0} /> absent</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={1} /> limited</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={2} /> standard</span>
-        <span className="flex items-center gap-1.5"><HeatSwatch v={3} /> native</span>
-      </div>
-    </div>
-  )
-}
-
-// 0 = absent, 1 = limited/basic, 2 = present, 3 = native/best
-function score(v) {
-  const s = String(v).toLowerCase()
-  if (['no'].includes(s)) return 0
-  if (['limited', 'basic', 'add-on', 'apps', 'months', 'weeks–months', '$$$$', '$$$'].some((k) => s === k)) return 1
-  if (['yes', 'hours', 'days', '$$', 'roadmap'].some((k) => s === k)) return 2
-  if (['native'].includes(s) || s.includes('native') || s === '$') return 3
-  return 2
-}
-
-function RowGroup({ row, index }) {
-  return (
-    <>
-      <div className="flex items-center pr-3" style={{ minHeight: 48 }}>
-        <span className="font-mono text-[10px] text-ink-tertiary mr-3" style={{ fontVariantNumeric: 'tabular-nums' }}>
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <span className="text-[13px] text-ink-primary tracking-tight">{row.label}</span>
-      </div>
-      {row.vals.map((v, ci) => {
-        const s = score(v)
-        return <HeatCell key={ci} score={s} value={v} hero={ci === 0} />
-      })}
-    </>
-  )
-}
-
-function HeatCell({ score, value, hero }) {
-  // Hero column uses the gradient family; competitors use neutral white-alpha.
-  const heroBg = [
-    'rgb(var(--c-contrast) / .02)',
-    'linear-gradient(135deg, rgba(79,125,255,.18), rgba(232,176,76,.10))',
-    'linear-gradient(135deg, rgba(79,125,255,.32), rgba(232,176,76,.18))',
-    'linear-gradient(135deg, rgba(79,125,255,.55), rgba(232,176,76,.42))',
-  ][score]
-  const neutralBg = [
-    'rgb(var(--c-contrast) / .02)',
-    'rgb(var(--c-contrast) / .07)',
-    'rgb(var(--c-contrast) / .14)',
-    'rgb(var(--c-contrast) / .24)',
-  ][score]
-  const bg = hero ? heroBg : neutralBg
-  const text = hero ? 'text-ink-primary' : score >= 2 ? 'text-ink-primary' : 'text-ink-tertiary'
-  const border = hero ? '1px solid rgba(232,176,76,.25)' : '1px solid rgb(var(--c-contrast) / .05)'
-
-  return (
-    <div
-      className={`flex items-center justify-center text-[11px] font-mono uppercase tracking-[0.14em] ${text}`}
-      style={{
-        background: bg,
-        border,
-        borderRadius: 6,
-        minHeight: 48,
-        padding: '0 8px',
-        textAlign: 'center',
-        fontVariantNumeric: 'tabular-nums',
-      }}
-    >
-      {value}
-    </div>
-  )
-}
-
-function HeatSwatch({ v }) {
-  const bg = [
-    'rgb(var(--c-contrast) / .04)',
-    'rgb(var(--c-contrast) / .10)',
-    'rgb(var(--c-contrast) / .20)',
-    'rgb(var(--c-contrast) / .36)',
-  ][v]
-  return (
-    <span
-      style={{
-        display: 'inline-block',
-        width: 14,
-        height: 14,
-        borderRadius: 3,
-        background: bg,
-        border: '1px solid rgb(var(--c-contrast) / .08)',
-      }}
-    />
-  )
-}
-
-function KpiTile({ n, label, tone }) {
-  const color =
-    tone === 'win' ? 'text-emerald-300' :
-    tone === 'gap' ? 'text-amber-accent' :
-    'text-ink-secondary'
-  return (
-    <div className="bg-obsidian-800/60 border border-white/5 rounded-lg px-4 py-3">
-      <div className={`font-display text-3xl tracking-tight ${color}`} style={{ fontVariantNumeric: 'tabular-nums' }}>
-        {n}
-      </div>
-      <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink-tertiary mt-1">{label}</div>
-    </div>
-  )
-}
-
-// ============================================================
 // REALISTIC PRODUCT MOCKUPS — stylized but specific (real-looking accounts and numbers)
 // ============================================================
 
@@ -709,7 +544,7 @@ function AnomalyMockup() {
           <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-amber-accent">Anomaly · GL review</div>
           <div className="font-display text-[13px] tracking-tight">JE-2026-04-1183 · Marketing — Events</div>
         </div>
-        <div className="font-mono text-[8px] text-ink-tertiary">Apr 30 · model v3.2</div>
+        <div className="font-mono text-[8px] text-ink-tertiary">Apr 30 · per-tenant baseline</div>
       </div>
       {/* Entry */}
       <div className="rounded-md border border-amber-accent/30 p-2.5 mb-2" style={{ background: 'rgba(232,176,76,.04)' }}>
@@ -729,7 +564,7 @@ function AnomalyMockup() {
         <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary mb-1.5">Why flagged · 87% confidence</div>
         <div className="space-y-1 text-[10px] text-ink-secondary">
           <div className="flex gap-2"><span className="text-amber-accent">·</span>3.4× trailing 12-mo median for account 6210</div>
-          <div className="flex gap-2"><span className="text-amber-accent">·</span>Vendor "Stripe Sessions" first appearance this fiscal year</div>
+          <div className="flex gap-2"><span className="text-amber-accent">·</span>Vendor first appears this fiscal year</div>
           <div className="flex gap-2"><span className="text-amber-accent">·</span>Posted off-cycle (28 Apr, normal close 30 Apr)</div>
         </div>
       </div>
@@ -782,6 +617,16 @@ function ReportsMockup() {
           </div>
         ))}
       </div>
+    </div>
+  )
+}
+
+function Why({ n, title, body }) {
+  return (
+    <div className="grid md:grid-cols-12 gap-4 md:gap-8 py-8 border-t border-white/5">
+      <div className="md:col-span-1 font-mono text-xs text-ink-tertiary pt-1">{n}</div>
+      <h3 className="md:col-span-4 font-display text-xl md:text-2xl tracking-tight text-ink-primary">{title}</h3>
+      <p className="md:col-span-7 text-ink-secondary leading-relaxed">{body}</p>
     </div>
   )
 }

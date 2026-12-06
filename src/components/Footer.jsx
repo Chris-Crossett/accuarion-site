@@ -66,9 +66,11 @@ export default function Footer() {
           <p className="text-xs text-ink-tertiary">
             © {new Date().getFullYear()} Accuarion, Inc. All rights reserved.
           </p>
-          <p className="text-xs text-ink-tertiary font-mono">
-            AI · Finance · Software
-          </p>
+          <div className="flex items-center gap-5 text-xs text-ink-tertiary">
+            <Link to="/privacy" className="hover:text-ink-secondary transition">Privacy</Link>
+            <Link to="/terms" className="hover:text-ink-secondary transition">Terms</Link>
+            <span className="font-mono">AI · Finance · Software</span>
+          </div>
         </div>
       </div>
     </footer>
