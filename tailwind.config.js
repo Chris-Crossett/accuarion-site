@@ -8,12 +8,19 @@ export default {
     extend: {
       colors: {
         // Accuarion palette — deep obsidian + refined spectrum accents
+        // Theme-aware: values live in CSS variables (src/index.css), dark by
+        // default and swapped by html.light. Keep both themes in step there.
         obsidian: {
-          900: "#0A0A0F",
-          800: "#11111A",
-          700: "#1A1B27",
-          600: "#242638",
+          900: "rgb(var(--c-bg) / <alpha-value>)",
+          800: "rgb(var(--c-800) / <alpha-value>)",
+          700: "rgb(var(--c-700) / <alpha-value>)",
+          600: "rgb(var(--c-600) / <alpha-value>)",
         },
+        // "white/…" is used site-wide for hairlines and washes; it means
+        // "the contrast colour", which is near-black in light mode.
+        white: "rgb(var(--c-contrast) / <alpha-value>)",
+        emerald: { 300: "rgb(var(--c-emerald-300) / <alpha-value>)", 400: "rgb(var(--c-emerald-400) / <alpha-value>)" },
+        sky: { 300: "rgb(var(--c-sky-300) / <alpha-value>)", 400: "rgb(var(--c-sky-400) / <alpha-value>)" },
         spectrum: {
           // Accent gradient stops
           100: "#E8F0FF",
@@ -22,12 +29,12 @@ export default {
           700: "#2850E0",
         },
         amber: {
-          accent: "#E8B04C",
+          accent: "rgb(var(--c-amber) / <alpha-value>)",
         },
         ink: {
-          primary: "#F5F5F7",
-          secondary: "#A8A9B4",
-          tertiary: "#6B6C78",
+          primary: "rgb(var(--c-ink-1) / <alpha-value>)",
+          secondary: "rgb(var(--c-ink-2) / <alpha-value>)",
+          tertiary: "rgb(var(--c-ink-3) / <alpha-value>)",
         },
       },
       fontFamily: {
