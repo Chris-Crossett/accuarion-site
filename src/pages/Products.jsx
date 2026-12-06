@@ -26,9 +26,9 @@ export default function Products() {
             statusColor="live"
             blurb="A modern ERP for SMBs that finally works like accounting is supposed to. Full GL, AR/AP, payroll, CRM, and analytics — with AI woven into reconciliation, forecasting, and reporting from day one."
             stats={[
-              { n: '14', label: 'Modules' },
-              { n: '500+', label: 'Endpoints' },
-              { n: '84+', label: 'Reports' },
+              { n: '18', label: 'Modules' },
+              { n: '3,000+', label: 'Endpoints' },
+              { n: '100+', label: 'Reports' },
             ]}
             accentFrom="#4F7DFF"
             accentTo="#93B4FF"

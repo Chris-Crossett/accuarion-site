@@ -51,10 +51,13 @@ export default function ArcaERP() {
 
           {/* Stat strip */}
           <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/5 reveal" style={{ animationDelay: '560ms' }}>
-            <Stat n="14" label="Modules" />
-            <Stat n="500+" label="API endpoints" />
-            <Stat n="84+" label="Financial reports" />
-            <Stat n="6" label="Marketplace adapters" />
+            {/* Counted from ArcaERP main @ 8911eae (2026-12-06): 18 modules / 141
+                submodules in SUBMODULE_CATALOGUE; 3,096 routes under /api/v1;
+                105 built-in reports in the EDA report engine. Recount before changing. */}
+            <Stat n="18" label="Modules" />
+            <Stat n="141" label="Functional areas" />
+            <Stat n="3,000+" label="API endpoints" />
+            <Stat n="100+" label="Built-in reports" />
           </div>
         </div>
       </section>
@@ -193,7 +196,7 @@ export default function ArcaERP() {
             </AnnotatedMockup>
             <AnnotatedMockup
               caption="Reports · P&L variance"
-              hint="84+ pre-built. Drill from total to source."
+              hint="100+ pre-built. Drill from total to source."
               annotation="Editorial"
               fig="04"
               body="Variance lit by direction, not severity. Investors and operators read the same view; AI narratives draft from the same delta map."
@@ -422,7 +425,6 @@ function ComparisonTable() {
     { label: 'AI bank rec matching', vals: ['Native', 'Basic', 'Basic', 'Basic', 'Basic'] },
     { label: 'AI narrative generation', vals: ['Native', 'No', 'No', 'No', 'No'] },
     { label: 'Embedded payroll', vals: ['Native', 'Add-on', 'Add-on', 'Add-on', 'Limited'] },
-    { label: 'Marketplace adapters', vals: ['6 native', 'Apps', 'Apps', 'Apps', 'Apps'] },
     { label: 'Implementation time', vals: ['Days', 'Hours', 'Months', 'Months', 'Weeks–months'] },
     { label: 'Typical entry price', vals: ['$', '$', '$$$$', '$$$', '$$$'] },
     { label: 'Source-available', vals: ['Roadmap', 'No', 'No', 'No', 'No'] },
