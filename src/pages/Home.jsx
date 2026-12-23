@@ -152,7 +152,6 @@ export default function Home() {
               blurb="[Placeholder: one or two sentences from Chris on what ArcaVouch does and who it is for.]"
               cta="[Button text]"
               href="mailto:chris@accuarion.com?subject=ArcaVouch"
-              wide
               accentFrom="#A78BFA"
               accentTo="#DDD6FE"
             />
@@ -179,7 +178,7 @@ function Positioning({ eyebrow, title, body }) {
   )
 }
 
-function ProductCard({ name, status, statusColor, blurb, cta, href, external, internal, wide, accentFrom, accentTo }) {
+function ProductCard({ name, status, statusColor, blurb, cta, href, external, internal, accentFrom, accentTo }) {
   const statusClass =
     statusColor === 'live'
       ? 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20'
@@ -190,7 +189,7 @@ function ProductCard({ name, status, statusColor, blurb, cta, href, external, in
     'inline-flex items-center gap-2 text-sm font-medium text-ink-primary border-b border-white/20 pb-0.5 hover:border-white/60 transition'
 
   return (
-    <div className={`card-gradient-border p-8 md:p-10 group ${wide ? 'md:col-span-2' : ''}`}>
+    <div className="card-gradient-border p-8 md:p-10 group">
       <div className="flex items-center justify-between mb-8">
         <h3 className="font-display text-3xl tracking-tight">{name}</h3>
         <span className={`font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 rounded-full border ${statusClass}`}>
@@ -204,7 +203,7 @@ function ProductCard({ name, status, statusColor, blurb, cta, href, external, in
         style={{ background: `linear-gradient(90deg, ${accentFrom} 0%, ${accentTo} 100%)` }}
       />
 
-      <p className={`text-ink-secondary leading-relaxed mb-8 ${wide ? 'max-w-3xl' : 'min-h-[7rem]'}`}>{blurb}</p>
+      <p className="text-ink-secondary leading-relaxed mb-8 min-h-[7rem]">{blurb}</p>
 
       {internal ? (
         <Link to={href} className={ctaClass}>
