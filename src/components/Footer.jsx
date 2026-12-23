@@ -41,6 +41,16 @@ export default function Footer() {
                   ArcaCore
                 </Link>
               </li>
+              <li>
+                <Link to="/products#arcavouch" className="text-ink-secondary hover:text-ink-primary transition">
+                  ArcaVouch
+                </Link>
+              </li>
+              <li>
+                <Link to="/products#tax-policy-lab" className="text-ink-secondary hover:text-ink-primary transition">
+                  Tax Policy Lab
+                </Link>
+              </li>
             </ul>
           </div>
 
