@@ -147,11 +147,9 @@ export default function Home() {
             />
             <ProductCard
               name="ArcaVouch"
-              status="STATUS TBC"
+              status="IN DEVELOPMENT"
               statusColor="dev"
-              blurb="[Placeholder: one or two sentences from Chris on what ArcaVouch does and who it is for.]"
-              cta="[Button text]"
-              href="mailto:chris@accuarion.com?subject=ArcaVouch"
+              blurb="A consent-based peer reference tool for employers: with a candidate's permission, it gathers feedback from former colleagues and turns it into a hiring brief."
               accentFrom="#A78BFA"
               accentTo="#DDD6FE"
             />
@@ -215,7 +213,8 @@ function ProductCard({ name, status, statusColor, blurb, cta, href, external, in
 
       <p className="text-ink-secondary leading-relaxed mb-8 min-h-[7rem]">{blurb}</p>
 
-      {internal ? (
+      {/* No href means no public destination yet, so no link */}
+      {!href ? null : internal ? (
         <Link to={href} className={ctaClass}>
           {cta}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
