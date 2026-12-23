@@ -35,6 +35,19 @@ const PRODUCT_LINKS = [
     blurb: 'Power & compute for AI',
     status: 'dev',
   },
+  // No detail pages yet: these jump to their cards on the Products page.
+  {
+    to: '/products#arcavouch',
+    name: 'ArcaVouch',
+    blurb: 'Consent-based peer references',
+    status: 'dev',
+  },
+  {
+    to: '/products#tax-policy-lab',
+    name: 'Tax Policy Lab',
+    blurb: 'State tax policy modeling',
+    status: 'concept',
+  },
 ]
 
 export default function Nav() {
@@ -128,7 +141,7 @@ export default function Nav() {
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
                       `flex items-center gap-3 text-sm ${
-                        isActive ? 'text-ink-primary' : 'text-ink-secondary'
+                        isActive && !p.to.includes('#') ? 'text-ink-primary' : 'text-ink-secondary'
                       }`
                     }
                   >
@@ -254,7 +267,7 @@ function ProductsDropdown() {
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     `flex items-start gap-3 px-4 py-3 transition-colors group/item ${
-                      isActive
+                      isActive && !p.to.includes('#')
                         ? 'bg-white/[0.04]'
                         : 'hover:bg-white/[0.03]'
                     }`
@@ -302,15 +315,15 @@ function ProductsDropdown() {
 }
 
 // ----------------------------------------------------------------
-// Status dot — green for live, amber for pre-launch, sky for in development
+// Status dot — green for live, amber for pre-launch, sky for in development or concept
 // ----------------------------------------------------------------
 
 function StatusDot({ status }) {
-  if (status === 'dev') {
+  if (status === 'dev' || status === 'concept') {
     return (
       <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.16em] text-sky-300">
         <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-        In dev
+        {status === 'concept' ? 'Concept' : 'In dev'}
       </span>
     )
   }
