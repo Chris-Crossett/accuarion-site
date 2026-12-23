@@ -145,6 +145,24 @@ export default function Home() {
               accentFrom="#34D399"
               accentTo="#A7F3D0"
             />
+            <ProductCard
+              name="ArcaVouch"
+              status="IN DEVELOPMENT"
+              statusColor="dev"
+              blurb="A consent-based peer reference tool for employers: with a candidate's permission, it gathers feedback from former colleagues and turns it into a hiring brief."
+              accentFrom="#A78BFA"
+              accentTo="#DDD6FE"
+            />
+            <ProductCard
+              name="Tax Policy Lab"
+              status="CONCEPT"
+              statusColor="dev"
+              blurb="A planned modeling tool for state tax policy: what happens to a state's revenue, and to the households and businesses in it, if sales tax replaces income and property taxes."
+              cta="Ask about the project"
+              href="mailto:chris@accuarion.com?subject=Tax%20Policy%20Lab"
+              accentFrom="#FB7185"
+              accentTo="#FECDD3"
+            />
           </div>
         </div>
       </section>
@@ -195,7 +213,8 @@ function ProductCard({ name, status, statusColor, blurb, cta, href, external, in
 
       <p className="text-ink-secondary leading-relaxed mb-8 min-h-[7rem]">{blurb}</p>
 
-      {internal ? (
+      {/* No href means no public destination yet, so no link */}
+      {!href ? null : internal ? (
         <Link to={href} className={ctaClass}>
           {cta}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
