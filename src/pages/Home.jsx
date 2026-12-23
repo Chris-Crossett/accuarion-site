@@ -155,6 +155,16 @@ export default function Home() {
               accentFrom="#A78BFA"
               accentTo="#DDD6FE"
             />
+            <ProductCard
+              name="Tax Policy Lab"
+              status="CONCEPT"
+              statusColor="dev"
+              blurb="A planned modeling tool for state tax policy: what happens to a state's revenue, and to the households and businesses in it, if sales tax replaces income and property taxes."
+              cta="Ask about the project"
+              href="mailto:chris@accuarion.com?subject=Tax%20Policy%20Lab"
+              accentFrom="#FB7185"
+              accentTo="#FECDD3"
+            />
           </div>
         </div>
       </section>
