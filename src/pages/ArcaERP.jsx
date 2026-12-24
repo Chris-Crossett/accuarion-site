@@ -278,7 +278,7 @@ export default function ArcaERP() {
           </div>
 
           <p className="mt-8 text-sm text-ink-tertiary">
-            Not built yet: live payroll (today it is a preview that does not pay your team or file taxes), time off and clock in and out.
+            Coming: self-service payroll. You run it, pay your team and file your taxes yourself, with ArcaERP doing the calculations and posting to your ledger. It is in preview today. Time off and clock in and out are not built yet.
           </p>
 
           <div className="mt-12 text-center">
