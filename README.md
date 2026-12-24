@@ -17,7 +17,7 @@ Single-page app for **accuarion.com**, the parent company of ArcaERP, ArcaTrust,
 - `/products/arcacore` — ArcaCore (early development; deliberately generic, see the note at the top of `src/pages/ArcaCore.jsx`)
 - `/contact` — Email + LinkedIn
 
-Clean URLs on GitHub Pages use the `public/404.html` redirect trick described in `src/main.jsx`.
+The build writes a real HTML file for every page (`scripts/prerender.mjs`), with its content, title and description from `src/seo.js`, plus `404.html` and `sitemap.xml`.
 
 ## Dev
 
