@@ -22,15 +22,14 @@ export default function ArcaERP() {
           <div className="grid md:grid-cols-12 gap-8 items-end">
             <div className="md:col-span-8">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300 mb-6 reveal">
-                ● Live · Operating in Production
+                ● Live · Open for sign-up
               </div>
               <h1 className="hl-xl reveal" style={{ animationDelay: '100ms' }}>
                 ArcaERP
               </h1>
               <p className="body-lg mt-8 max-w-2xl reveal" style={{ animationDelay: '280ms' }}>
-                A modern ERP for SMBs that finally works like accounting is supposed to.
-                Full GL, AR/AP, payroll, CRM, and analytics — with AI woven into reconciliation,
-                forecasting, and reporting from day one.
+                The ERP built for what comes after QuickBooks. Finance, supply chain, HR, CRM and
+                compliance in one platform, at a flat monthly price with unlimited users.
               </p>
             </div>
 
@@ -51,13 +50,12 @@ export default function ArcaERP() {
 
           {/* Stat strip */}
           <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/5 reveal" style={{ animationDelay: '560ms' }}>
-            {/* Counted from ArcaERP main @ 8911eae (2026-12-06): 18 modules / 141
-                submodules in SUBMODULE_CATALOGUE; 3,096 routes under /api/v1;
-                105 built-in reports in the EDA report engine. Recount before changing. */}
-            <Stat n="18" label="Modules" />
-            <Stat n="141" label="Functional areas" />
-            <Stat n="3,000+" label="API endpoints" />
-            <Stat n="100+" label="Built-in reports" />
+            {/* Plans, prices and features on this page follow arcaerp.com and
+                arcaerp.com/pricing as of 2026-12-24. Update them together. */}
+            <Stat n="$99" label="Per month to start" />
+            <Stat n="Unlimited" label="Users on every plan" />
+            <Stat n="18" label="Modules across 3 plans" />
+            <Stat n="0" label="Annual contracts" />
           </div>
         </div>
       </section>
@@ -77,21 +75,21 @@ export default function ArcaERP() {
           <div className="grid md:grid-cols-3 gap-6">
             <UseCase
               tag="ICP · 01"
-              title="QBO graduates"
-              body="You're a Series A or B SaaS company. QuickBooks Online is buckling — multi-entity, deferred revenue, ARR waterfalls, and revenue recognition were never its job. Enterprise ERP is more system, and more cost, than you need. We're the smart middle."
-              tags={['SaaS', 'Multi-entity', 'Series A–B']}
+              title="QuickBooks graduates"
+              body="You've hit the ceiling of your first accounting system. Upload your QuickBooks Online export and your opening balances post as one balanced journal entry."
+              tags={['QBO import', 'General ledger', 'Close']}
             />
             <UseCase
               tag="ICP · 02"
-              title="PE-backed multi-entity"
-              body="A holdco with three to twelve operating companies. You need real consolidations, intercompany eliminations, and per-entity P&Ls without a six-figure implementation. Your CFO needs board reports tomorrow."
-              tags={['Holdco', 'Consolidations', 'Roll-up']}
+              title="Accounting firms"
+              body="One sign-in for every client company you're invited to, with each client's books kept separate. Firms and their client companies get 25% off the subscription."
+              tags={['Client companies', 'One login', 'Partner rate']}
             />
             <UseCase
               tag="ICP · 03"
-              title="Operations-heavy SMBs"
-              body="Manufacturing, distribution, eCommerce, services. You sell across channels, manage inventory, run payroll, and need real ERP-grade controls — not bookkeeping software with a CRM tab bolted on."
-              tags={['eCommerce', 'Inventory', 'Payroll']}
+              title="Product and operations businesses"
+              body="Purchasing, receiving and inventory post to the same ledger as finance, with manufacturing, shipping and eCommerce on the Growth plan."
+              tags={['Inventory', 'Manufacturing', 'eCommerce']}
             />
           </div>
         </div>
@@ -108,48 +106,38 @@ export default function ArcaERP() {
               AI where it <span className="grad-text italic">earns its keep.</span>
             </h2>
             <p className="body-lg mt-8">
-              Not a chatbot. Not a sticker. AI in ArcaERP shows up where the work is genuinely
-              hard for humans — and gets out of the way everywhere else.
+              An AI assistant that works over your company’s data, on every plan. You decide,
+              action by action, how much it is allowed to do.
             </p>
           </div>
 
           <div className="space-y-px">
             <AIRow
               n="01"
-              title="Anomaly detection on journal entries"
-              body="Per-tenant calibration learns what 'normal' looks like for your books. Flags entries that deviate — wrong account, unusual amount, off-cycle posting — before they hit the trial balance. Every flag is auditable: you see the inputs, the model version, and the threshold that triggered it."
+              title="Ask your books"
+              body="Ask in plain English about balances and budget versus actual across your company’s data. No SQL required."
             />
             <AIRow
               n="02"
-              title="Smart bank reconciliation matching"
-              body="Goes beyond rules. Matches transactions across timing differences, splits, and partial payments. When it can't auto-match, it ranks candidates by confidence and shows its reasoning. You approve, it learns."
+              title="13-week cash forecast"
+              body="An AI-generated weekly cash forecast built from your receivables and payables aging and payment history."
             />
             <AIRow
               n="03"
-              title="Narrative generation for MD&A"
-              body="Drafts the quarterly narrative directly from the variance analysis — not generic prose. Cites specific accounts, specific drivers, specific period-over-period deltas. You edit, you ship. Hours saved, not days."
+              title="Anomaly flags on journal entries"
+              body="Entries are checked as they post for outlier amounts, round numbers and duplicate patterns."
             />
             <AIRow
               n="04"
-              title="Forecast adjustments from leading indicators"
-              body="Pulls signal from your operational data — sales pipeline, hiring plan, marketing spend — and adjusts forecasts before quarter-end surprises become quarter-end disasters."
-            />
-            <AIRow
-              n="05"
-              title="Payroll anomaly alerts"
-              body="Catches the $50k bonus that should have been $5k, the duplicate hire, the rate change that didn't get approved. Before the payroll runs, not after."
-            />
-            <AIRow
-              n="06"
-              title="Attrition risk on workforce data"
-              body="Surfaces patterns across compensation, tenure, and role data that correlate with departure risk. For HR leaders, not as a verdict — as a starting point for a real conversation."
+              title="Six levels of AI, set action by action"
+              body="From off, to watching, to drafting for a person to confirm, up to acting on its own for the lowest-risk actions. Every action starts at drafting."
             />
           </div>
 
           <div className="mt-14 p-8 border border-white/10 rounded-2xl bg-white/[0.02] max-w-3xl">
             <div className="eyebrow mb-3">Operating principle</div>
             <p className="text-ink-secondary leading-relaxed">
-              <span className="text-ink-primary font-medium">Conservative on automation, aggressive on assistance.</span> We're cautious about AI that moves money or alters records. We're enthusiastic about AI that helps a human decide faster. Every AI output is traceable to its inputs, model version, and prompt.
+              <span className="text-ink-primary font-medium">Conservative on automation, aggressive on assistance.</span> Posting to your books and moving cash stop at drafting: the AI proposes and a person posts. The AI never deletes records.
             </p>
           </div>
         </div>
@@ -161,45 +149,45 @@ export default function ArcaERP() {
       <section className="py-24">
         <div className="container-accu">
           <div className="mb-16 max-w-2xl">
-            <div className="eyebrow mb-4">Product tour · Annotated</div>
+            <div className="eyebrow mb-4">Product tour · Illustrations</div>
             <h2 className="hl-lg">A look <span className="italic">inside.</span></h2>
-            <p className="body-lg mt-6">Each frame, with a note on where the AI earns its keep.</p>
+            <p className="body-lg mt-6">Sample data, showing how the work fits together.</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-x-8 gap-y-14">
             <AnnotatedMockup
-              caption="Dashboard · Q1 close"
-              hint="Live KPIs surface anomaly callouts inline."
+              caption="Dashboard · April close"
+              hint="Reports and KPI dashboards across modules."
               annotation="AI moment"
               fig="01"
-              body="Inline flag points to two GL entries that deviated from per-account norms — surfaced before the trial balance is signed."
+              body="Flagged journal entries sit beside the numbers, so they get looked at before the close."
             >
               <DashboardMockup />
             </AnnotatedMockup>
             <AnnotatedMockup
               caption="Bank reconciliation"
-              hint="AI-ranked match candidates with confidence."
-              annotation="AI moment"
+              hint="Import a statement and match each line."
+              annotation="Editorial"
               fig="02"
-              body="Match candidates ranked by per-tenant confidence. The ones below threshold show their reasoning so the human can correct the model."
+              body="Import OFX, QFX or CSV, use rules for recurring lines, reconcile to the statement balance and close the month."
             >
               <ReconciliationMockup />
             </AnnotatedMockup>
             <AnnotatedMockup
               caption="Anomaly · GL review"
-              hint="The full reasoning chain, no black box."
+              hint="Checked as entries post."
               annotation="AI moment"
               fig="03"
-              body="Flag is auditable: model version, threshold, and the specific inputs (vendor history, account median, posting cycle) that triggered it."
+              body="Entries are flagged for outlier amounts, round numbers and duplicate patterns, for a person to review."
             >
               <AnomalyMockup />
             </AnnotatedMockup>
             <AnnotatedMockup
-              caption="Reports · P&L variance"
-              hint="100+ pre-built. Drill from total to source."
+              caption="Reports · Budget vs actual"
+              hint="Download reports as CSV or Excel."
               annotation="Editorial"
               fig="04"
-              body="Variance lit by direction, not severity. Investors and operators read the same view; AI narratives draft from the same delta map."
+              body="Compare budget with actual, or ask the assistant about it in plain English."
             >
               <ReportsMockup />
             </AnnotatedMockup>
@@ -226,7 +214,7 @@ export default function ArcaERP() {
             <Why
               n="01"
               title="One platform, eighteen modules"
-              body="Finance, supply chain, CRM, HR and payroll, planning, compliance, analytics and more, with 141 functional areas. One ledger underneath all of it, so there is nothing to reconcile between systems."
+              body="Finance, supply chain, CRM, HR, planning, compliance, analytics and more. Which modules you get depends on your plan, and they all sit on the same ledger."
             />
             <Why
               n="02"
@@ -258,39 +246,40 @@ export default function ArcaERP() {
       <section className="py-24">
         <div className="container-accu">
           <div className="mb-16 max-w-2xl">
-            <div className="eyebrow mb-4">Tiers</div>
+            <div className="eyebrow mb-4">Plans</div>
             <h2 className="hl-lg">
-              Four tiers. <span className="italic">No surprises.</span>
+              Three plans. <span className="italic">Published prices.</span>
             </h2>
             <p className="body-lg mt-8">
-              Unlimited users on every paid tier. Module-based pricing — pay for what you actually use.
+              Unlimited users, no setup fees, month to month. Google Cloud infrastructure is billed separately at cost; metering is not switched on yet.
               See full pricing on <a href="https://arcaerp.com/pricing" target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 hover:decoration-white">arcaerp.com</a>.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             <TierCard
               name="Starter"
-              positioning="Solo operators, single entity, getting off QuickBooks."
-              features={['Core GL + AR/AP', 'Basic financial reporting', '1 entity', 'Standard integrations']}
+              price="$99"
+              positioning="The accounting core."
+              features={['GL, AP, AR, bank reconciliation, fixed assets, close', 'CRM', 'AI assistant', 'Budget Lite', 'QuickBooks Online import', 'Up to 7 bank connections']}
             />
             <TierCard
               name="Core"
-              positioning="Growing teams, real accounting needs, no consolidations yet."
-              features={['Everything in Starter', 'Payroll, EPM, CRM', 'Workflow automation', 'Up to 3 entities']}
+              price="$249"
+              positioning="Adds people and purchasing."
+              features={['Everything in Starter', 'Inventory', 'HR: benefits, recruiting, learning, succession', 'Supply chain and purchasing', 'IT service desk', 'Up to 15 bank connections']}
             />
             <TierCard
               name="Growth"
-              positioning="Series A–B, multi-entity, real reporting cadence."
-              featured
-              features={['Everything in Core', 'Consolidations + intercompany', 'AI assistants enabled', 'Unlimited users', 'Priority support']}
-            />
-            <TierCard
-              name="Scale"
-              positioning="PE-backed, multi-tenant complexity, custom needs."
-              features={['Everything in Growth', 'Custom modules + integrations', 'Dedicated account team', 'SLA + sandbox tenants', 'Migration concierge']}
+              price="$649"
+              positioning="Adds operations, planning and commerce."
+              features={['Everything in Core', 'Manufacturing and quality', 'Planning and budgeting, projects', 'Risk and compliance, analytics', 'Shipping, eCommerce and storefront', 'Up to 50 bank connections']}
             />
           </div>
+
+          <p className="mt-8 text-sm text-ink-tertiary">
+            Not built yet: live payroll (today it is a preview that does not pay your team or file taxes), time off and clock in and out.
+          </p>
 
           <div className="mt-12 text-center">
             <a
@@ -316,8 +305,8 @@ export default function ArcaERP() {
           <div className="card-gradient-border p-12 md:p-16 text-center max-w-3xl mx-auto">
             <h2 className="hl-md mb-6">Ready to see the platform?</h2>
             <p className="text-ink-secondary mb-10 max-w-xl mx-auto">
-              ArcaERP is operating in production today. Visit the product site for a live demo,
-              full feature documentation, and detailed pricing.
+              ArcaERP is open for sign-up. Visit the product site for plans, pricing and what
+              each module does today.
             </p>
             <a
               href="https://arcaerp.com"
@@ -408,15 +397,13 @@ function AnnotatedMockup({ caption, hint, annotation, fig, body, children }) {
   )
 }
 
-function TierCard({ name, positioning, features, featured }) {
+function TierCard({ name, price, positioning, features }) {
   return (
-    <div className={`card-gradient-border p-7 h-full flex flex-col ${featured ? 'ring-1 ring-spectrum-500/30' : ''}`}>
-      {featured && (
-        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-spectrum-300 mb-3">
-          ★ Most popular
-        </div>
-      )}
-      <h3 className="font-display text-2xl tracking-tight text-ink-primary mb-3">{name}</h3>
+    <div className="card-gradient-border p-7 h-full flex flex-col">
+      <h3 className="font-display text-2xl tracking-tight text-ink-primary mb-2">{name}</h3>
+      <p className="font-display text-3xl tracking-tight text-ink-primary mb-3">
+        {price}<span className="text-sm text-ink-tertiary"> / month</span>
+      </p>
       <p className="text-sm text-ink-tertiary mb-6 leading-relaxed">{positioning}</p>
       <ul className="space-y-2 flex-1">
         {features.map((f) => (
@@ -440,7 +427,7 @@ function DashboardMockup() {
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div>
-          <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary">Acme Holdings · Consolidated</div>
+          <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary">Acme Co. · Sample data</div>
           <div className="font-display text-[13px] tracking-tight">CFO dashboard</div>
         </div>
         <div className="font-mono text-[8px] text-ink-tertiary">Apr 30, 2026</div>
@@ -449,16 +436,16 @@ function DashboardMockup() {
       <div className="grid grid-cols-4 gap-1.5 mb-3">
         <Kpi label="Cash" v="$4.82M" delta="+6.1%" pos />
         <Kpi label="AR > 60d" v="$184k" delta="−12%" pos />
-        <Kpi label="MRR" v="$612k" delta="+3.4%" pos />
-        <Kpi label="Burn" v="$298k" delta="+2.1%" warn />
+        <Kpi label="Revenue" v="$612k" delta="+3.4%" pos />
+        <Kpi label="AP due" v="$298k" delta="+2.1%" warn />
       </div>
       {/* Chart */}
       <div className="rounded-md border border-white/5 p-2.5 mb-2.5" style={{ background: '#11111A' }}>
         <div className="flex items-center justify-between mb-2">
-          <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary">Cash + MRR · trailing 12mo</div>
+          <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary">Cash + revenue · trailing 12mo</div>
           <div className="flex gap-1.5 font-mono text-[7px] uppercase tracking-[0.16em] text-ink-tertiary">
             <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full" style={{ background: '#4F7DFF' }} />Cash</span>
-            <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full" style={{ background: '#E8B04C' }} />MRR</span>
+            <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full" style={{ background: '#E8B04C' }} />Revenue</span>
           </div>
         </div>
         <svg viewBox="0 0 320 80" className="w-full" style={{ height: 80 }}>
@@ -498,10 +485,10 @@ function Kpi({ label, v, delta, pos, warn }) {
 
 function ReconciliationMockup() {
   const rows = [
-    { bank: 'STRIPE PAYOUT', ledger: 'AR · Stripe clearing', amt: '$12,486.10', state: 'auto', conf: 99 },
-    { bank: 'ACH · NW WHOLESALE', ledger: 'AR · 6724 NW Wholesale', amt: '$4,200.00', state: 'auto', conf: 96 },
-    { bank: 'CHECK 4188', ledger: 'AR · Briggs & Co.', amt: '$1,850.00 · split', state: 'ai', conf: 87 },
-    { bank: 'ACH · UNKNOWN', ledger: 'Unmatched · 2 candidates', amt: '$732.40', state: 'ai', conf: 71 },
+    { bank: 'STRIPE PAYOUT', ledger: 'AR · Stripe clearing', amt: '$12,486.10', state: 'auto', how: 'by rule' },
+    { bank: 'ACH · NW WHOLESALE', ledger: 'AR · 6724 NW Wholesale', amt: '$4,200.00', state: 'auto', how: 'by rule' },
+    { bank: 'CHECK 4188', ledger: 'AR · Briggs & Co.', amt: '$1,850.00 · split', state: 'open', how: 'split payment' },
+    { bank: 'ACH · UNKNOWN', ledger: 'Unmatched', amt: '$732.40', state: 'open', how: 'needs a match' },
   ]
   return (
     <div className="w-full h-full p-4 text-ink-primary" style={{ background: '#0F0F18', fontVariantNumeric: 'tabular-nums' }}>
@@ -510,7 +497,7 @@ function ReconciliationMockup() {
           <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary">Bank rec · Operating · Apr 28</div>
           <div className="font-display text-[13px] tracking-tight">First Citizens · 4827</div>
         </div>
-        <div className="font-mono text-[8px] text-emerald-300">2 auto · 2 suggested</div>
+        <div className="font-mono text-[8px] text-emerald-300">2 matched · 2 to review</div>
       </div>
       <div className="space-y-1.5">
         {rows.map((r, i) => (
@@ -526,9 +513,9 @@ function ReconciliationMockup() {
             }`}>{r.state === 'auto' ? '✓' : '?'}</div>
             <div className="text-right">
               <div className="text-[10px] text-ink-primary">{r.ledger}</div>
-              <div className="font-mono text-[8px] text-ink-tertiary mt-0.5">model conf · {r.conf}%</div>
+              <div className="font-mono text-[8px] text-ink-tertiary mt-0.5">{r.how}</div>
             </div>
-            <div className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-tertiary">{r.state === 'auto' ? 'Posted' : 'Suggest'}</div>
+            <div className="font-mono text-[8px] uppercase tracking-[0.16em] text-ink-tertiary">{r.state === 'auto' ? 'Matched' : 'Review'}</div>
           </div>
         ))}
       </div>
@@ -544,7 +531,7 @@ function AnomalyMockup() {
           <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-amber-accent">Anomaly · GL review</div>
           <div className="font-display text-[13px] tracking-tight">JE-2026-04-1183 · Marketing — Events</div>
         </div>
-        <div className="font-mono text-[8px] text-ink-tertiary">Apr 30 · per-tenant baseline</div>
+        <div className="font-mono text-[8px] text-ink-tertiary">Apr 30 · checked on posting</div>
       </div>
       {/* Entry */}
       <div className="rounded-md border border-amber-accent/30 p-2.5 mb-2" style={{ background: 'rgba(232,176,76,.04)' }}>
@@ -561,11 +548,11 @@ function AnomalyMockup() {
       </div>
       {/* Why flagged */}
       <div className="rounded-md border border-white/5 p-2.5 mb-2" style={{ background: '#0A0A0F' }}>
-        <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary mb-1.5">Why flagged · 87% confidence</div>
+        <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-ink-tertiary mb-1.5">Why flagged</div>
         <div className="space-y-1 text-[10px] text-ink-secondary">
-          <div className="flex gap-2"><span className="text-amber-accent">·</span>3.4× trailing 12-mo median for account 6210</div>
-          <div className="flex gap-2"><span className="text-amber-accent">·</span>Vendor first appears this fiscal year</div>
-          <div className="flex gap-2"><span className="text-amber-accent">·</span>Posted off-cycle (28 Apr, normal close 30 Apr)</div>
+          <div className="flex gap-2"><span className="text-amber-accent">·</span>Outlier amount for account 6210</div>
+          <div className="flex gap-2"><span className="text-amber-accent">·</span>Round number</div>
+          <div className="flex gap-2"><span className="text-amber-accent">·</span>Looks like a possible duplicate</div>
         </div>
       </div>
       {/* Distribution micro-chart */}

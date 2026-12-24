@@ -38,12 +38,12 @@ export default function About() {
                 <ApproachBlock
                   n="I."
                   title="Embedded, not bolted on"
-                  body="AI in our products isn't a chatbot in a corner. It's anomaly detection in the GL, smart matching in bank rec, narrative generation in MD&A drafts, forecast adjustments from leading indicators. If it doesn't make a task measurably faster or more accurate, we don't ship it."
+                  body="AI in our products isn't a chatbot in a corner. It's anomaly flags in the GL, a 13-week cash forecast, and plain-English questions answered from your own books. If it doesn't make a task measurably faster or more accurate, we don't ship it."
                 />
                 <ApproachBlock
                   n="II."
                   title="Auditable by default"
-                  body="Every AI-generated output is traceable to the inputs, the model version, and the prompt. Finance professionals need to show their work; so should the software that helps them."
+                  body="Finance professionals need to show their work; so should the software that helps them. Posting to the books or moving money always takes a person."
                 />
                 <ApproachBlock
                   n="III."

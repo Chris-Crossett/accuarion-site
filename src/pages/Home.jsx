@@ -78,7 +78,7 @@ export default function Home() {
             <Positioning
               eyebrow="Principle 02"
               title="AI where it earns its keep"
-              body="AI isn't a sticker we put on the box. It shows up when it genuinely outperforms the incumbent — anomaly detection, reconciliation matching, narrative generation, forecasting. Everywhere else, we let the numbers do the work."
+              body="AI isn't a sticker we put on the box. It shows up when it genuinely outperforms the incumbent — anomaly flags, cash forecasting, plain-English questions about the books. Everywhere else, we let the numbers do the work."
             />
             <Positioning
               eyebrow="Principle 03"
@@ -106,7 +106,7 @@ export default function Home() {
               name="ArcaERP"
               status="LIVE"
               statusColor="live"
-              blurb="A modern ERP for SMBs that finally works like accounting is supposed to. Full GL, AR/AP, payroll, CRM, and analytics — with AI woven into reconciliation, forecasting, and reporting from day one."
+              blurb="The ERP built for what comes after QuickBooks. Finance, supply chain, HR, CRM and compliance in one platform, from $99 a month with unlimited users."
               cta="Visit arcaerp.com"
               href="https://arcaerp.com"
               external
@@ -279,15 +279,15 @@ function LedgerArtifact() {
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between mb-1.5 gap-2">
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-accent">
-                  Anomaly · 87% confidence
+                  Anomaly · outlier amount
                 </div>
-                <div className="font-mono text-[10px] text-ink-tertiary whitespace-nowrap">per-tenant baseline</div>
+                <div className="font-mono text-[10px] text-ink-tertiary whitespace-nowrap">checked on posting</div>
               </div>
               <div className="text-[13px] text-ink-primary leading-relaxed">
-                Amount is 3.4× the trailing 12-month median for account <span style={{ fontVariantNumeric: 'tabular-nums' }}>6210</span>.
+                Unusually large round amount for account <span style={{ fontVariantNumeric: 'tabular-nums' }}>6210</span>.
               </div>
               <div className="mt-1 text-[12px] text-ink-secondary leading-relaxed">
-                Three similar entries in March cleared at $11–14k. Vendor and memo also new this fiscal year.
+                Held up for a second look before the month closes.
               </div>
               <div className="mt-3 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]">
                 <span className="px-2.5 py-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">Approve</span>
@@ -299,13 +299,13 @@ function LedgerArtifact() {
 
         {/* Footer trace — auditable by default */}
         <div className="px-5 py-2.5 border-t border-white/5 flex items-center justify-between font-mono text-[10px] text-ink-tertiary">
-          <span>Traceable: inputs · model · prompt · threshold</span>
+          <span>A person reviews and decides</span>
           <span className="text-ink-secondary/70">↳ audit-log</span>
         </div>
       </div>
 
       <div className="mt-3 px-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-tertiary">
-        Illustration · ArcaERP anomaly detection
+        Illustration · ArcaERP anomaly flags
       </div>
     </div>
   )
