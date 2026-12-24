@@ -21,9 +21,9 @@ export default function Contact() {
           />
           <ContactCard
             label="Product"
-            headline="ArcaERP demos"
+            headline="ArcaERP"
             href="https://arcaerp.com"
-            hint="See ArcaERP live, book a demo, review tiers."
+            hint="See plans and pricing, or sign up."
             external
           />
           <ContactCard

@@ -31,11 +31,11 @@ export default function Products() {
             name="ArcaERP"
             status="LIVE"
             statusColor="live"
-            blurb="A modern ERP for SMBs that finally works like accounting is supposed to. Full GL, AR/AP, payroll, CRM, and analytics — with AI woven into reconciliation, forecasting, and reporting from day one."
+            blurb="The ERP built for what comes after QuickBooks. Finance, supply chain, HR, CRM and compliance in one platform, at a flat monthly price with unlimited users."
             stats={[
+              { n: '$99', label: 'Per month, from' },
               { n: '18', label: 'Modules' },
-              { n: '3,000+', label: 'Endpoints' },
-              { n: '100+', label: 'Reports' },
+              { n: '∞', label: 'Users' },
             ]}
             accentFrom="#4F7DFF"
             accentTo="#93B4FF"
