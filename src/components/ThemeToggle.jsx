@@ -15,9 +15,11 @@ function apply(theme) {
 }
 
 export default function ThemeToggle({ className = '' }) {
-  const [theme, setTheme] = useState(() =>
-    document.documentElement.classList.contains('light') ? 'light' : 'dark',
-  )
+  // The built HTML can't know the visitor's theme, so read it after loading.
+  const [theme, setTheme] = useState('dark')
+  useEffect(() => {
+    setTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark')
+  }, [])
 
   // Until the visitor picks, keep following the device if it changes.
   useEffect(() => {
