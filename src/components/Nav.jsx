@@ -26,7 +26,7 @@ const PRODUCT_LINKS = [
   {
     to: '/products/arcatax',
     name: 'ArcaTax',
-    blurb: 'Local-first Form 1040 engine',
+    blurb: 'Local-first 1040, 1120-S and 1065 prep',
     status: 'dev',
   },
   {

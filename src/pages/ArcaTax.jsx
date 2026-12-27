@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { useEffect } from 'react'
 
-// Every claim on this page is taken from the ArcaTax engine's own README,
-// data-handling doc and source (v0.1.0). If the engine changes what it
-// covers or how it handles data, change this page in the same breath.
-const EARLY_ACCESS =
-  'mailto:chris@accuarion.com?subject=ArcaTax%20early%20access&body=Please%20let%20me%20know%20when%20ArcaTax%20is%20available.'
+// Every claim on this page is taken from the arcatax-plugin repo on GitHub
+// (plugin/README.md, README.md, docs/PRIVACY.md, docs/TERMS.md). If the plugin
+// changes what it covers or how it handles data, change this page in the same breath.
+const REPO = 'https://github.com/Accuarion/arcatax-plugin'
+const PRIVACY = `${REPO}/blob/main/docs/PRIVACY.md`
+const TERMS = `${REPO}/blob/main/docs/TERMS.md`
+const SUPPORT = 'arcatax@accuarion.com'
 
 export default function ArcaTax() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
@@ -27,21 +29,22 @@ export default function ArcaTax() {
           <div className="grid md:grid-cols-12 gap-8 items-end">
             <div className="md:col-span-8">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300 mb-6 reveal">
-                ◐ In development · 2026 tax year
+                ◐ Experimental · 2026 tax year
               </div>
               <h1 className="hl-xl reveal" style={{ animationDelay: '100ms' }}>
                 ArcaTax
               </h1>
               <p className="body-lg mt-8 max-w-2xl reveal" style={{ animationDelay: '280ms' }}>
-                A local-first federal tax engine for Form 1040. Claude interviews you and enters your
-                documents; <span className="text-ink-primary">deterministic code does every calculation</span>;
-                your files never leave your computer.
+                A Claude plugin that prepares US tax returns for 2026: Form 1040 for individuals, 1120-S
+                for S corporations and 1065 for partnerships, plus draft state income tax. Claude
+                interviews you; <span className="text-ink-primary">deterministic code does every calculation</span>{' '}
+                on your computer.
               </p>
             </div>
 
             <div className="md:col-span-4 md:text-right reveal" style={{ animationDelay: '420ms' }}>
-              <a href={EARLY_ACCESS} className="btn-primary">
-                Get early access
+              <a href={REPO} className="btn-primary">
+                Get it on GitHub
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -51,7 +54,7 @@ export default function ArcaTax() {
 
           {/* Stat strip */}
           <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/5 reveal" style={{ animationDelay: '560ms' }}>
-            <Stat n="1040" label="+ Schedules A–E" />
+            <Stat n="3" label="Returns: 1040 · 1120-S · 1065" />
             <Stat n="0" label="AI-computed figures" />
             <Stat n="Local" label="Where your files live" />
             <Stat n="None" label="Telemetry · cloud service" />
@@ -78,7 +81,7 @@ export default function ArcaTax() {
               </p>
               <p className="text-ink-secondary leading-relaxed">
                 Claude runs the interview: it asks about your year, reads what you tell it, and enters your
-                W-2s, 1099s and K-1s through a narrow set of typed tools. It never does the math. Every
+                W-2s, 1099s, K-1s and business figures through a narrow set of typed tools. It never does the math. Every
                 figure on the return comes from a pure Python engine with no model in the loop, driven by a
                 rules file where each IRS number is tagged with its source.
               </p>
@@ -100,7 +103,7 @@ export default function ArcaTax() {
           <div className="mb-16 max-w-2xl">
             <div className="eyebrow mb-4">How it works</div>
             <h2 className="hl-lg">
-              Four steps, <span className="italic">all on your machine.</span>
+              Four steps, <span className="italic">the math on your machine.</span>
             </h2>
           </div>
 
@@ -108,7 +111,7 @@ export default function ArcaTax() {
             <Row
               n="01"
               title="Drop your documents in a folder"
-              body="Put your W-2s and 1099s in a local tax_docs folder. ArcaTax reads them on your computer. You never upload or attach them to a chat."
+              body="Put your W-2s and 1099s in a local tax_docs folder. ArcaTax reads them on your computer and Claude gets only the box amounts. Keep the documents themselves out of the chat."
             />
             <Row
               n="02"
@@ -123,7 +126,7 @@ export default function ArcaTax() {
             <Row
               n="04"
               title="Get a draft return"
-              body="ArcaTax computes the return line by line and can write the figures onto the official IRS Form 1040 PDF, export your source documents as TXF, and give you a filing guide."
+              body="ArcaTax computes the return line by line, gives you a filing guide and can fill in a draft of the official IRS forms, with a Schedule K-1 for each S corporation shareholder or partner. You file it yourself."
             />
           </div>
 
@@ -151,25 +154,25 @@ export default function ArcaTax() {
               tone="yes"
               title="Modelled today"
               items={[
-                'Form 1040, lines 1a through 37',
-                'W-2 wages; 1099-INT, -DIV, -B and -NEC',
-                'Schedule A (itemized), B, C (self-employment), D (capital gains), E (rentals)',
-                'S-corporation K-1 (Form 1120-S) pass-throughs',
-                'Self-employment tax, Additional Medicare Tax (8959), Net Investment Income Tax (8960)',
-                'Qualified business income deduction (8995) and the qualified dividends / capital gains worksheet',
-                '2026 parameters from IRS Rev. Proc. 2025-32 and statute',
+                'Form 1040 with W-2s, 1099s, SSA-1099 and K-1s, including self-employment, capital gains, rentals and farm income',
+                'Form 1120-S, with a Schedule K-1 for each shareholder',
+                'Form 1065 for partnerships and LLCs taxed as partnerships, with a Schedule K-1 for each partner',
+                'Draft state income tax for full-year residents of the states and DC. Many 2026 state figures are not final',
+                'New Jersey and Georgia forms filled with totals only, stamped not for filing',
               ]}
             />
             <CoverageCard
               tone="no"
-              title="Not modelled yet"
+              title="Not supported"
               items={[
-                'Alternative minimum tax (AMT)',
-                'Earned income credit (EITC) and premium tax credit',
-                'Education credits and foreign tax credit',
-                'The 2025–2028 tips, overtime and auto-loan interest deductions',
-                'State returns',
-                'E-filing: ArcaTax prepares a draft; you file it',
+                'E-filing: it is pending IRS approval of Accuarion as a transmitter, with no date',
+                'Part-year, nonresident and business state returns',
+                'AMT and kiddie tax (flagged, not computed), energy credits and Form 1116',
+                'Business returns: fiscal years, depreciation (you bring the figure), special allocations, sales of business property, non-individual partners and partners’ health insurance',
+                <>
+                  Several other items, listed in the{' '}
+                  <a href={`${REPO}#modelling-notes-and-known-gaps`} className="underline underline-offset-4 hover:text-ink-primary">known gaps</a>
+                </>,
               ]}
             />
           </div>
@@ -187,18 +190,18 @@ export default function ArcaTax() {
               <p>
                 <span className="text-ink-primary font-medium">The engine and your files stay on your computer.</span>{' '}
                 Your return is stored in a folder in your home directory, in owner-only files. ArcaTax has no
-                telemetry and no cloud service, makes no network calls with your tax data, and never stores
-                Social Security numbers.
+                telemetry and no cloud service, makes no network calls with your tax data, and does not ask
+                for or store Social Security numbers. Accuarion receives nothing from it.
               </p>
               <p>
-                <span className="text-ink-primary font-medium">The AI sees only the numbers you discuss.</span>{' '}
-                Not your name, SSN, address or employer IDs, unless you type them into the chat yourself.
-                Anything you attach to a chat leaves your computer, which is exactly why ArcaTax reads your
-                documents from a local folder instead.
+                <span className="text-ink-primary font-medium">The chat still goes to Anthropic.</span>{' '}
+                What you type or attach, and the amounts and results ArcaTax returns to Claude, are handled
+                under your Claude account's terms. That is why ArcaTax reads your documents from a local
+                folder, and why you should keep names, SSNs and documents out of the chat.
               </p>
               <p>
-                <span className="text-ink-primary font-medium">One command removes everything.</span>{' '}
-                A purge tool deletes your saved return, pending extractions and exported files after you confirm it in your own words. Your original documents are left untouched.
+                <span className="text-ink-primary font-medium">You can delete it all.</span>{' '}
+                Ask Claude to delete your ArcaTax data, or delete the folder yourself. Removing the plugin does not delete it.
               </p>
             </div>
           </div>
@@ -211,7 +214,7 @@ export default function ArcaTax() {
       <section className="py-24">
         <div className="container-accu">
           <div className="max-w-3xl mx-auto mb-12 font-mono text-[11px] leading-relaxed text-ink-tertiary border-l-2 border-amber-accent/40 pl-5">
-            ArcaTax is not a CPA, enrolled agent, attorney or tax software vendor, and nothing it produces is
+            ArcaTax is not a CPA, enrolled agent or law firm, and nothing it produces is
             tax, legal or financial advice. It is experimental, unaudited software. Have a qualified
             professional review any return before you file it. You are responsible for what you file.
           </div>
@@ -219,15 +222,20 @@ export default function ArcaTax() {
           <div className="card-gradient-border p-12 md:p-16 text-center max-w-3xl mx-auto">
             <h2 className="hl-md mb-6">Want to try it on your 2026 return?</h2>
             <p className="text-ink-secondary mb-10 max-w-xl mx-auto">
-              ArcaTax is in development and not yet publicly released. Ask for early access and we'll be in
-              touch when it's ready.
+              ArcaTax is a free, open-source plugin. Setup steps are on GitHub. It works in Claude Code and
+              in Cowork tasks that run on your computer, not in ordinary Claude chat, on the web or on a phone.
             </p>
-            <a href={EARLY_ACCESS} className="btn-primary">
-              Get early access
+            <a href={REPO} className="btn-primary">
+              Get it on GitHub
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
+            <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+              <a href={PRIVACY} className="text-ink-secondary underline underline-offset-4 hover:text-ink-primary transition">Privacy policy</a>
+              <a href={TERMS} className="text-ink-secondary underline underline-offset-4 hover:text-ink-primary transition">Terms of use</a>
+              <a href={`mailto:${SUPPORT}`} className="text-ink-secondary underline underline-offset-4 hover:text-ink-primary transition">{SUPPORT}</a>
+            </div>
           </div>
         </div>
       </section>
@@ -266,8 +274,8 @@ function CoverageCard({ tone, title, items }) {
         {yes ? '● ' : '○ '}{title}
       </div>
       <ul className="space-y-3">
-        {items.map((it) => (
-          <li key={it} className="flex gap-3 text-sm text-ink-secondary leading-relaxed">
+        {items.map((it, i) => (
+          <li key={i} className="flex gap-3 text-sm text-ink-secondary leading-relaxed">
             <span className={`shrink-0 mt-[0.45rem] w-1.5 h-1.5 rounded-full ${yes ? 'bg-emerald-400' : 'bg-amber-accent/60'}`} />
             <span>{it}</span>
           </li>
@@ -287,19 +295,19 @@ function FlowDiagram() {
           Where your data goes
         </div>
         <div className="grid md:grid-cols-[1fr_auto_1.6fr] gap-6 items-stretch">
-          <Box title="Chat with Claude" lines={['Asks questions', 'Enters documents via typed tools', 'Sees only the numbers you discuss']} />
+          <Box title="Chat with Claude" lines={['Asks questions', 'Enters figures via typed tools', 'Goes to Anthropic']} />
           <div className="hidden md:flex flex-col justify-center items-center font-mono text-[10px] text-ink-tertiary gap-1">
             <span>tool calls</span>
             <span className="text-ink-secondary">⇄</span>
           </div>
           <div className="rounded-xl border border-emerald-400/25 bg-emerald-400/[0.04] p-5">
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300 mb-4">
-              Your computer · never uploaded
+              Your computer · nothing sent to Accuarion
             </div>
             <div className="grid sm:grid-cols-3 gap-3">
               <Box title="tax_docs folder" lines={['W-2s, 1099s', 'read locally']} />
               <Box title="Tax engine" lines={['Pure Python', 'no model in the loop']} />
-              <Box title="Your return" lines={['Form 1040 PDF', 'TXF export']} />
+              <Box title="Your return" lines={['Draft PDF forms', 'Filing guide']} />
             </div>
           </div>
         </div>

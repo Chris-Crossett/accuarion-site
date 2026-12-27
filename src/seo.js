@@ -25,7 +25,7 @@ export const PAGES = {
   },
   '/products/arcatax': {
     title: 'ArcaTax — Accuarion',
-    description: 'A local-first Form 1040 engine in development. Claude runs the interview, deterministic code does every calculation.',
+    description: 'Claude plugin for 2026 Form 1040, 1120-S and 1065 returns, with draft state income tax. Deterministic code on your computer does the math.',
   },
   '/products/arcacore': {
     title: 'ArcaCore — Accuarion',

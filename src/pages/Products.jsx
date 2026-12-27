@@ -57,11 +57,11 @@ export default function Products() {
           <ProductIndexCard
             to="/products/arcatax"
             name="ArcaTax"
-            status="IN DEVELOPMENT"
+            status="EXPERIMENTAL"
             statusColor="dev"
-            blurb="A local-first federal tax engine for Form 1040. Claude runs the interview and enters your documents; deterministic code does every calculation; your files never leave your computer."
+            blurb="A local-first Claude plugin for Form 1040, 1120-S and 1065 returns, with draft state income tax. Claude runs the interview; deterministic code does every calculation; your files stay on your computer."
             stats={[
-              { n: '1040', label: '+ Sched. A–E' },
+              { n: '3', label: 'Return types' },
               { n: '0', label: 'AI-computed figures' },
               { n: 'Local', label: 'Your files' },
             ]}
