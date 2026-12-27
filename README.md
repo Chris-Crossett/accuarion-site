@@ -13,7 +13,7 @@ Single-page app for **accuarion.com**, the parent company of ArcaERP, ArcaTrust,
 - `/products` — Product index
 - `/products/arcaerp` — ArcaERP (live)
 - `/products/arcatrust` — ArcaTrust (pre-launch, waitlist)
-- `/products/arcatax` — ArcaTax (in development; local-first Form 1040 engine)
+- `/products/arcatax` — ArcaTax (experimental; local-first plugin for Forms 1040, 1120-S and 1065)
 - `/products/arcacore` — ArcaCore (early development; deliberately generic, see the note at the top of `src/pages/ArcaCore.jsx`)
 - `/contact` — Email + LinkedIn
 

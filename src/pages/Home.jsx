@@ -50,7 +50,7 @@ export default function Home() {
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-tertiary">
                   <span><span className="text-emerald-300">●</span> ArcaERP live</span>
                   <span><span className="text-amber-accent">◐</span> ArcaTrust pre-launch</span>
-                  <span><span className="text-sky-300">◐</span> ArcaTax in development</span>
+                  <span><span className="text-sky-300">◐</span> ArcaTax experimental</span>
                   <span><span className="text-sky-300">◐</span> ArcaCore early development</span>
                 </div>
               </div>
@@ -125,9 +125,9 @@ export default function Home() {
             />
             <ProductCard
               name="ArcaTax"
-              status="IN DEVELOPMENT"
+              status="EXPERIMENTAL"
               statusColor="dev"
-              blurb="A local-first Form 1040 engine. Claude runs the interview; deterministic code does every calculation; your tax documents never leave your computer."
+              blurb="Prepares 1040, 1120-S and 1065 returns, with draft state income tax. Claude runs the interview; deterministic code on your computer does every calculation."
               cta="See how it works"
               href="/products/arcatax"
               internal
